@@ -190,22 +190,22 @@
       `<svg class="trooper" viewBox="0 0 900 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">` +
       `<radialGradient id="${k}" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${color}" stop-opacity=".75"/><stop offset=".35" stop-color="${color}" stop-opacity=".22"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>` +
       // плечи и ворот
-      '<path d="M150 620C180 520 260 470 372 440L420 400H590L640 446C750 480 820 540 850 620Z" fill="#101113"/>' +
-      '<path d="M150 620C180 520 260 470 372 440L420 400L400 620Z" fill="#181a1d"/>' +
-      '<path d="M380 452L410 380H606L646 458L520 520Z" fill="#0b0c0d"/><path d="M380 452L410 380L470 500Z" fill="#1c1f22"/>' +
-      '<path d="M170 560L230 500L330 468L320 500L240 540L190 600Z" fill="#23262a"/><path d="M830 560L772 506L690 474L704 506L770 546L812 600Z" fill="#17191c"/>' +
+      '<path d="M150 620C180 520 260 470 372 440L420 400H590L640 446C750 480 820 540 850 620Z" fill="#191a1d"/>' +
+      '<path d="M150 620C180 520 260 470 372 440L420 400L400 620Z" fill="#25282d"/>' +
+      '<path d="M380 452L410 380H606L646 458L520 520Z" fill="#111314"/><path d="M380 452L410 380L470 500Z" fill="#2b3035"/>' +
+      '<path d="M170 560L230 500L330 468L320 500L240 540L190 600Z" fill="#363b41"/><path d="M830 560L772 506L690 474L704 506L770 546L812 600Z" fill="#24272b"/>' +
       // шлем
-      '<path d="M356 250C352 130 420 62 520 60C624 60 686 136 680 246L668 350L600 424H440L372 350Z" fill="#131517"/>' +
-      '<path d="M356 250C352 130 420 62 520 60C470 90 430 150 436 260L452 424H440L372 350Z" fill="#24282c"/>' +
-      '<path d="M506 60H548L560 196H500Z" fill="#1e2125"/><path d="M372 238L420 226V330L386 338Z" fill="#2e3338"/><path d="M668 238L634 228V330L658 338Z" fill="#1c1f22"/>' +
+      '<path d="M356 250C352 130 420 62 520 60C624 60 686 136 680 246L668 350L600 424H440L372 350Z" fill="#1d2124"/>' +
+      '<path d="M356 250C352 130 420 62 520 60C470 90 430 150 436 260L452 424H440L372 350Z" fill="#383e44"/>' +
+      '<path d="M506 60H548L560 196H500Z" fill="#2e3339"/><path d="M372 238L420 226V330L386 338Z" fill="#474f57"/><path d="M668 238L634 228V330L658 338Z" fill="#2b3035"/>' +
       // лицевая пластина
-      '<path d="M428 214L520 196L628 214L618 318L576 392H470L434 318Z" fill="#08090a"/>' +
-      '<path d="M440 224L520 208L616 224L612 256L520 244L442 258Z" fill="#1a1c1f"/>' +
-      '<path d="M470 338H574M478 356H566M488 374H556" stroke="#22262a" stroke-width="6"/>' +
-      '<path d="M440 270L500 262V316L446 310Z" fill="#101214"/>' +
+      '<path d="M428 214L520 196L628 214L618 318L576 392H470L434 318Z" fill="#0c0e10"/>' +
+      '<path d="M440 224L520 208L616 224L612 256L520 244L442 258Z" fill="#282b30"/>' +
+      '<path d="M470 338H574M478 356H566M488 374H556" stroke="#353b41" stroke-width="6"/>' +
+      '<path d="M440 270L500 262V316L446 310Z" fill="#191c1f"/>' +
       // глаз
       `<circle cx="566" cy="288" r="210" fill="url(#${k})" class="trooper__glow"/>` +
-      `<circle cx="566" cy="288" r="34" fill="#050506"/><circle cx="566" cy="288" r="27" fill="none" stroke="${color}" stroke-width="3" opacity=".6"/><circle cx="566" cy="288" r="17" fill="${color}" class="trooper__eye"/><circle cx="561" cy="282" r="5" fill="#fff"/>` +
+      `<circle cx="566" cy="288" r="34" fill="#080809"/><circle cx="566" cy="288" r="27" fill="none" stroke="${color}" stroke-width="3" opacity=".6"/><circle cx="566" cy="288" r="17" fill="${color}" class="trooper__eye"/><circle cx="561" cy="282" r="5" fill="#fff"/>` +
       `<path d="M600 288H860" stroke="${color}" stroke-width="2" opacity=".35"/>` +
       '</svg>'
     );

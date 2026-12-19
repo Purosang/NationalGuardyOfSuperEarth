@@ -1,0 +1,63 @@
+/* Шапка с силуэтом */
+.vac-hero { position: relative; isolation: isolate; overflow: hidden; min-height: min(600px, 74vh); display: flex; background: radial-gradient(60% 90% at 72% 60%, #1b1a15, #060607 75%); }
+.vac-hero > .wrap { display: flex; flex-direction: column; padding-bottom: clamp(48px, 7vw, 88px); }
+.vac-hero__art { position: absolute; z-index: -2; inset: 0 0 0 auto; width: min(100%, 980px); }
+.vac-hero__art svg { width: 100%; height: 100%; max-width: none; }
+.vac-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--bg) 12%, rgb(6 6 7 / .72) 42%, transparent 70%), linear-gradient(transparent 62%, var(--bg)); }
+.vac-hero h1 { margin-top: auto; padding-top: 60px; max-width: 13em; font-size: clamp(1.625rem, 4.4vw, 3.5rem); font-weight: 900; line-height: 1.06; hyphens: auto; animation: up .9s var(--ease) both; }
+.vac-hero h1 + p { margin-top: 22px; max-width: 44ch; color: #c9cacc; animation: up .9s .12s var(--ease) both; }
+@keyframes up { from { opacity: 0; transform: translateY(34px); } }
+.trooper__eye { animation: eye 5s infinite; }
+.trooper__glow { animation: glow 5s infinite; transform-origin: 566px 288px; }
+@keyframes eye { 0%, 44%, 48%, 100% { opacity: 1; } 46% { opacity: .15; } }
+@keyframes glow { 0%, 100% { opacity: .8; } 44% { opacity: 1; } 46% { opacity: .1; } 48% { opacity: 1; } }
+
+/* Колонки */
+.vac-body { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: clamp(28px, 4vw, 60px); padding-top: 24px; }
+.vac-body__main, .vac-body__stack { display: grid; gap: 16px; align-content: start; }
+.vac-body__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.box h2 { padding: 18px 24px; border-bottom: 1px solid var(--line); font-size: 1rem; line-height: 1.3; color: var(--yellow); }
+.box li { display: flex; align-items: center; gap: 18px; min-height: 60px; padding: 10px 24px; line-height: 1.35; }
+.box li + li { border-top: 1px solid var(--line); }
+.box li:has(a) { padding: 0; }
+.box li a { display: flex; align-items: center; gap: 18px; width: 100%; min-height: 64px; padding: 10px 24px; transition: background .25s; }
+.box li a:hover { background: var(--panel-2); }
+.box li a span { width: 28px; flex: none; }
+.box .ico { width: 28px; height: 28px; flex: none; }
+.box--text { padding: clamp(22px, 3vw, 36px); }
+.box--text h2 { padding: 0 0 20px; margin-bottom: 24px; font-size: clamp(1.125rem, 2vw, 1.5rem); }
+.box--text p { max-width: 68ch; }
+.box .bullets { display: grid; gap: 12px; }
+.box .bullets li { display: block; position: relative; min-height: 0; padding: 0 0 0 26px; border: 0; line-height: 1.5; }
+.bullets li::before { content: ""; position: absolute; left: 0; top: .58em; width: 8px; height: 8px; background: var(--yellow); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+
+/* Липкая панель */
+.vac-side { position: sticky; min-width: 0; top: 88px; align-self: start; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.ticker { overflow: hidden; margin-bottom: 18px; border-inline: 2px solid var(--green); background: rgb(61 220 132 / .14); color: var(--green); }
+.ticker div { display: flex; width: max-content; animation: ticker 36s linear infinite; }
+.ticker div span { padding: 8px 14px; font-weight: 600; font-size: .9375rem; text-transform: uppercase; white-space: nowrap; }
+.ticker:hover div { animation-play-state: paused; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.vac-side__card { margin-bottom: 24px; }
+.vac-side__card p { display: flex; align-items: center; gap: 14px; margin: 0; padding: 14px 22px; border-bottom: 1px solid var(--line); }
+.vac-side small { display: block; color: var(--muted); font-size: .9375rem; }
+.vac-side__title { padding: 16px 22px 20px; }
+.vac-side__title strong { display: block; margin-top: 4px; font: 800 1.25rem/1.2 var(--display); text-transform: uppercase; color: var(--yellow); hyphens: auto; }
+.vac-side .plate { padding-left: 19px; }
+.vac-side__pay { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 16px 22px; }
+.vac-side__pay span { text-align: right; line-height: 1.35; }
+.vac-side__pay em { display: block; font-style: normal; color: var(--muted); font-size: .9375rem; }
+.vac-more { padding-top: var(--section); }
+
+@media (max-width: 1000px) {
+  .vac-body { grid-template-columns: minmax(0, 1fr); }
+  .vac-side { position: static; order: -1; }
+}
+@media (max-width: 1100px) { .vac-more .vac-card:last-child { display: none; } }
+@media (max-width: 640px) {
+  .vac-body__pair { grid-template-columns: 1fr; }
+  .vac-hero { min-height: 560px; }
+  .vac-hero__art { inset: 0 -30% 22%; width: 160%; }
+  .vac-hero::after { background: linear-gradient(transparent 30%, var(--bg) 82%); }
+}
