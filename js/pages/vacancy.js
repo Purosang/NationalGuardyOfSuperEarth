@@ -20,7 +20,7 @@
 
   main.innerHTML = `
     <header class="vac-hero">
-      <div class="vac-hero__art">${NG.trooper('#ffd02b')}</div>
+      <div class="vac-hero__art">${NG.trooper(NG.color('signal'))}</div>
       <div class="wrap">
         <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li><li><a href="vacancies.html">Вакансии</a></li><li aria-current="page">${v.title}</li></ol></nav>
         <h1>${v.title}</h1>

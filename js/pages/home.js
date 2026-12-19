@@ -5,12 +5,13 @@
 
   $$('[data-emblem3d]').forEach((el) => (el.innerHTML = NG.emblem3d(el.dataset.emblem3d)));
   $$('[data-icon]').forEach((el) => (el.innerHTML = NG.icon(el.dataset.icon)));
-  $$('[data-portrait]').forEach((el) => (el.innerHTML = NG.portrait(el.dataset.portrait, '#ffd02b', 'guard')));
-  $$('[data-scene]').forEach((el) => el.insertAdjacentHTML('afterbegin', NG.scene(el.dataset.scene, el.dataset.color, 'home')));
+  $$('[data-portrait]').forEach((el) => (el.innerHTML = NG.portrait(el.dataset.portrait, NG.color('tint'), 'guard')));
+  $$('[data-scene]').forEach((el) => el.insertAdjacentHTML('afterbegin', NG.scene(el.dataset.scene, el.dataset.color || NG.color('tint'), 'home')));
   NG.battalionGrid(document.querySelector('[data-battalions]'));
 
   const cv = document.querySelector('.hero__sky');
   const ctx = cv.getContext('2d');
+  const gold = document.documentElement.dataset.palette === 'yellow';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let w, h, ridges, embers, pods = [], flashes = [], nextPod = 0.6, last = 0, running = false, mx = 0, sx = 0;
 
@@ -37,8 +38,8 @@
     ctx.fillStyle = '#08090a';
     ctx.fillRect(0, 0, w, h);
     const glow = ctx.createRadialGradient(w * 0.5, h * 0.92, 0, w * 0.5, h * 0.92, Math.max(w, h) * 0.62);
-    glow.addColorStop(0, 'rgba(255,190,40,.26)');
-    glow.addColorStop(0.5, 'rgba(160,110,20,.08)');
+    glow.addColorStop(0, gold ? 'rgba(255,190,40,.26)' : 'rgba(0,110,205,.55)');
+    glow.addColorStop(0.5, gold ? 'rgba(160,110,20,.08)' : 'rgba(0,80,160,.2)');
     glow.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
@@ -50,12 +51,12 @@
     ctx.arc(w * 0.86 - sx * 6, h * 0.24, Math.min(w, h) * 0.17, 0, 7);
     const disc = ctx.createLinearGradient(0, h * 0.05, 0, h * 0.42);
     disc.addColorStop(0, '#08090a');
-    disc.addColorStop(1, '#211d12');
+    disc.addColorStop(1, gold ? '#211d12' : '#0c2440');
     ctx.fillStyle = disc;
     ctx.fill();
     ctx.beginPath();
     ctx.arc(w * 0.86 - sx * 6, h * 0.24, Math.min(w, h) * 0.17, 0.5, 2.6);
-    ctx.strokeStyle = 'rgba(255,208,43,.35)';
+    ctx.strokeStyle = gold ? 'rgba(255,208,43,.35)' : 'rgba(98,178,247,.5)';
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
@@ -97,7 +98,7 @@
       ctx.fill();
     }
 
-    ctx.fillStyle = '#ffd02b';
+    ctx.fillStyle = NG.color('signal');
     embers.forEach((e, i) => {
       e.y -= e.v * dt;
       e.p += dt;

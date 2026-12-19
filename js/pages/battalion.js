@@ -47,7 +47,7 @@
           <dl class="bat-card hud panel">
             <div class="bat-card__row"><dt>Номер части</dt><dd class="bat-card__num">${b.num}</dd></div>
             <div><dt>Командир</dt><dd class="bat-card__name">${c.name}</dd></div>
-            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree"><li style="color:var(--yellow)">${NG.emblem('guard')}<span>Национальная гвардия</span></li><li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
+            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree"><li style="color:var(--tint)">${NG.emblem('guard')}<span>Национальная гвардия</span></li><li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
             <div><dt>Девиз</dt><dd>${b.motto}</dd></div>
           </dl>
         </div>

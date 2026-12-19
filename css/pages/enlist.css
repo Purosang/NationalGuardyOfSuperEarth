@@ -1,18 +1,18 @@
 .enlist__head { padding: clamp(48px, 7vw, 96px) 0 clamp(32px, 4vw, 52px); }
-.enlist__head .page-title { color: var(--yellow); margin-bottom: 20px; }
+.enlist__head .page-title { color: var(--title); margin-bottom: 20px; }
 .steps { display: grid; gap: 14px; }
 
 .step { transition: opacity .4s; }
-.step.is-active { --corner: var(--yellow); --corner-size: 18px; }
+.step.is-active { --corner: var(--signal); --corner-size: 18px; }
 .step.is-next { opacity: .38; }
 .step__head { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto auto; align-items: center; gap: 8px 24px; padding: 22px 28px; }
 .step__num { color: var(--muted); font-weight: 600; white-space: nowrap; }
-.step.is-active .step__num { color: var(--yellow); }
+.step.is-active .step__num { color: var(--tint); }
 .step h2 { font-size: 1.0625rem; line-height: 1.3; transition: color .3s; }
 .step.is-active h2 { font-size: clamp(1.125rem, 2.3vw, 1.75rem); }
 .step h2:focus { outline: 0; }
 .step.is-done h2 { color: var(--muted); }
-.step__answer { color: var(--yellow); text-align: right; }
+.step__answer { color: var(--tint); text-align: right; }
 .step__edit { visibility: hidden; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; color: var(--muted); }
 .step.is-done .step__edit { visibility: visible; }
 .step__edit:hover { color: var(--text); }
@@ -22,10 +22,10 @@
 .step.is-active .step__body { grid-template-rows: 1fr; visibility: visible; }
 .options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; padding: 10px 28px 32px; }
 .option { --corner: var(--line-strong); display: flex; align-items: center; gap: 18px; min-height: 84px; padding: 16px 20px; background: var(--panel-2); text-align: left; line-height: 1.35; font-weight: 600; transition: background .2s, color .2s; }
-.option .ico { flex: none; width: 30px; height: 30px; color: var(--yellow); transition: color .2s; }
-.option[aria-pressed="true"] { --corner: var(--yellow); }
-.option:hover { --corner: var(--yellow); background: var(--yellow); color: var(--ink); }
-.option:hover .ico { color: var(--ink); }
+.option .ico { flex: none; width: 30px; height: 30px; color: var(--tint); transition: color .2s; }
+.option[aria-pressed="true"] { --corner: var(--signal); }
+.option:hover { --corner: var(--signal); background: var(--main); color: var(--on-main); }
+.option:hover .ico { color: var(--on-main); }
 
 /* Результат */
 .result { display: grid; grid-template-columns: 260px minmax(0, 1fr); align-items: center; gap: clamp(36px, 6vw, 90px); padding: clamp(56px, 8vw, 110px) 0 0; animation: up .8s var(--ease) both; }

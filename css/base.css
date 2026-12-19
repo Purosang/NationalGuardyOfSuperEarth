@@ -7,12 +7,23 @@
   --line-strong: #43464c;
   --text: #f3f2ee;
   --muted: #93969c;
-  --yellow: #ffd02b;
-  --yellow-dark: #a67c08;
+
+  /* Палитра по цветам флага Супер Земли */
+  --main: #0060b4;        /* поле флага: кнопки, заливки */
+  --main-dark: #003568;
+  --on-main: #ffffff;
+  --tint: #62b2f7;        /* тот же синий, но читаемый на чёрном */
+  --title: #dfe8df;       /* светлый цвет флага: крупные заголовки */
+  --signal: #fcf000;      /* жёлтый флага: уголки, огонь, наведение */
+  --hover: var(--signal);
+  --guard-line: var(--title);
+  --guard-bg: var(--main);
+  --guard-flame: var(--signal);
+
   --green: #3ddc84;
   --ink: #08090a;
 
-  --accent: var(--yellow);
+  --accent: var(--tint);
   --emb-bg: var(--ink);
 
   --display: "Unbounded", "Arial Black", sans-serif;
@@ -22,6 +33,18 @@
   --gap: clamp(20px, 4vw, 64px);
   --section: clamp(80px, 12vw, 168px);
   --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Прежняя жёлтая палитра. Включается адресом ?palette=yellow */
+:root[data-palette="yellow"] {
+  --main: #ffd02b;
+  --main-dark: #a67c08;
+  --on-main: #08090a;
+  --tint: #ffd02b;
+  --title: #ffd02b;
+  --signal: #ffd02b;
+  --hover: #f3f2ee;
+  --guard-bg: #08090a;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -59,14 +82,14 @@ a { color: inherit; text-decoration: none; }
 svg, canvas { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 
-:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
-::selection { background: var(--yellow); color: var(--ink); }
+:focus-visible { outline: 2px solid var(--signal); outline-offset: 4px; }
+::selection { background: var(--main); color: var(--on-main); }
 
 [hidden] { display: none !important; }
 
 .skip {
   position: fixed; left: 12px; top: -80px; z-index: 100;
-  padding: 12px 18px; background: var(--yellow); color: var(--ink); font-weight: 600;
+  padding: 12px 18px; background: var(--main); color: var(--on-main); font-weight: 600;
 }
 .skip:focus { top: 12px; }
 

@@ -21,13 +21,13 @@
     <a class="skip" href="#main">К содержанию</a>
     <header class="rail">
       <a class="rail__logo" href="index.html" aria-label="Национальная гвардия, на главную">${NG.emblem('guard')}</a>
-      <button class="rail__menu square square--yellow" type="button" data-menu-open aria-label="Открыть меню">${NG.icon('menu')}</button>
+      <button class="rail__menu square square--main" type="button" data-menu-open aria-label="Открыть меню">${NG.icon('menu')}</button>
       <button class="rail__lang square square--dark hud" type="button" data-lang aria-label="Язык: русский">RU</button>
     </header>
     ${page === 'enlist' ? '' : '<a class="fab-join btn" href="enlist.html">Вступить</a>'}
     <dialog class="menu" aria-label="Меню">
       <div class="menu__in">
-        <button class="menu__close square square--yellow" type="button" data-menu-close aria-label="Закрыть меню">${NG.icon('close')}</button>
+        <button class="menu__close square square--main" type="button" data-menu-close aria-label="Закрыть меню">${NG.icon('close')}</button>
         <div class="menu__emb">${NG.emblem('guard')}</div>
         <nav class="menu__list" aria-label="Разделы сайта">
           ${LINKS.map(([h, t, p]) => `<a href="${h}"${p === page ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
@@ -49,6 +49,7 @@
     <dialog class="dialog hud" id="dlg-policy" aria-labelledby="dlg-p">
       <h2 id="dlg-p">Политика данных</h2>
       <p>Сайт не спрашивает имя, возраст и почту. Ответы анкеты живут только на открытой странице и исчезают, когда вы её закрываете.</p>
+      <p>До закрытия вкладки браузер помнит две мелочи: громкость и место в гимне, а также выбранную палитру.</p>
       <p>Шрифты загружаются с серверов Google Fonts, поэтому Google видит обычный сетевой запрос вашего браузера.</p>
       <form method="dialog"><button class="btn">Одобряю</button></form>
     </dialog>`)

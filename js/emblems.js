@@ -3,6 +3,14 @@
   const NG = (window.NG = window.NG || {});
   document.documentElement.classList.add('js');
 
+  // Палитра: ?palette=yellow возвращает прежний жёлтый, ?palette=flag включает цвета флага
+  try {
+    const asked = new URLSearchParams(location.search).get('palette');
+    if (asked) sessionStorage.setItem('ng-palette', asked);
+    if ((asked || sessionStorage.getItem('ng-palette')) === 'yellow') document.documentElement.dataset.palette = 'yellow';
+  } catch {}
+  NG.color = (name) => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+
   const OUT = 'M14 3H49L60 11L71 3H106L117 14V112L98 135L60 166L22 135L3 112V14Z';
   const MID = 'M17 9H47L60 18L73 9H103L111 17V110L94 131L60 158L26 131L9 110V17Z';
   const INN = 'M19 13H46L60 22.5L74 13H101L107 19V108.5L91.5 128L60 153L28.5 128L13 108.5V19Z';
@@ -27,7 +35,7 @@
       '<path class="b" d="M46 78H74L80 122H40Z"/><path class="c" d="M51 82H69L74 118H46Z"/>' +
       '<path class="b" d="M57.5 88H62.5V97H57.5ZM57.5 102H62.5V111H57.5Z"/>' +
       '<path class="c" d="M40 66H80L73 78H47Z"/>' +
-      '<path class="c" d="M61 24C73 35 79 44 75 54C73 59 69 62 65 62.5C69 55 66 49 61 44C61 51 53 53 55 62.5C48 61 43 55 45 47C47 39 59 36 61 24Z"/>',
+      '<path class="c flame" d="M61 24C73 35 79 44 75 54C73 59 69 62 65 62.5C69 55 66 49 61 44C61 51 53 53 55 62.5C48 61 43 55 45 47C47 39 59 36 61 24Z"/>',
 
     // Капсула на фоне рассвета
     zalp: () =>
@@ -113,7 +121,7 @@
     const k = 'emb' + ++uid;
     const solid = SOLID[id];
     return (
-      `<svg class="emb ${cls || ''}" viewBox="0 0 120 169" aria-hidden="true" focusable="false">` +
+      `<svg class="emb${id === 'guard' ? ' emb--guard' : ''} ${cls || ''}" viewBox="0 0 120 169" aria-hidden="true" focusable="false">` +
       `<clipPath id="${k}"><path d="${INN}"/></clipPath>` +
       `<path class="c" d="${OUT}"/><path class="b" d="${MID}"/>` +
       `<path class="${solid ? 'c' : 'cs'}" stroke-width="1.2" d="${INN}"/>` +
@@ -147,6 +155,8 @@
     menu: '<path d="M4 6H20M4 12H20M4 18H20" stroke-width="2.6"/>',
     close: '<path d="M5 5L19 19M19 5L5 19" stroke-width="2.6"/>',
     chat: '<path d="M4 5H20V16H12L7 20V16H4Z"/><path d="M8 10.5H8.1M12 10.5H12.1M16 10.5H16.1" stroke-width="2.4"/>',
+    play: '<path d="M7 4L19 12L7 20Z" fill="currentColor"/>',
+    pause: '<path d="M8 5V19M16 5V19" stroke-width="4"/>',
     arrow: '<path d="M4 12H19M13 6L19 12L13 18"/>',
     radio: '<path d="M4 9H20V20H4ZM7 9L17 3"/><circle cx="9" cy="14.5" r="2.5"/><path d="M15 13H17M15 16H17"/>',
     pin: '<path d="M12 21L5 12V5L9 3H15L19 5V12Z"/><circle cx="12" cy="9.5" r="2.5"/>',

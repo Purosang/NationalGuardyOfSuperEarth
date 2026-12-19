@@ -2,3 +2,5 @@ references/
 .claude/
 desktop.ini
 Thumbs.db
+# Чужой трек: только для локального прослушивания
+audio/*.mp3
