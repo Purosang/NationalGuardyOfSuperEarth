@@ -32,6 +32,13 @@
   const symbol = (art, label, i, style) =>
     `<li data-reveal style="--i:${i}"><div class="symbol hud panel" style="${style || ''}">${art}</div>${label}</li>`;
 
+  // Две ленты картинок, которые едут навстречу друг другу
+  const KINDS = [b.scene, 'night', b.scene, 'drop', b.scene, 'convoy', 'shells'];
+  const reel = (row) => {
+    const tiles = KINDS.map((k, i) => `<img src="${NG.sceneUrl(k, b.color, b.id + row + i)}" alt="" width="320" height="180" decoding="async">`).join('');
+    return `<div class="reel__row" data-parallax="x" data-speed="${row ? 160 : -160}"><div class="reel__run">${tiles}${tiles}</div></div>`;
+  };
+
   main.innerHTML = `
     <header class="bat-hero">
       <div class="bat-hero__bg" data-parallax="y" data-speed="-90">${NG.scene(b.scene, b.color, b.id)}</div>
@@ -53,6 +60,8 @@
         </div>
       </div>
     </header>
+
+    <div class="reel" aria-hidden="true">${reel(0)}${reel(1)}</div>
 
     <div class="wrap bat-body">
       <div class="bat-body__main">
@@ -77,9 +86,7 @@
 
         ${section('vacancies', `<ul class="vac-grid vac-grid--two">${jobs.map(NG.vacancyCard).join('')}</ul>`)}
 
-        ${section('news', `<ul class="news">${b.news
-          .map(([t, d, text], i) => `<li data-reveal style="--i:${i}"><div class="news__pic">${NG.scene(b.scene, b.color, b.id + 'n' + i)}</div><time>${d}</time><h3>${t}</h3><p>${text}</p></li>`)
-          .join('')}</ul>`)}
+        ${section('news', `<ul class="news">${NG.news.filter((n) => n.b === b).map((n, i) => NG.newsCard(n, i)).join('')}</ul>`)}
       </div>
 
       <nav class="toc panel" aria-label="Разделы страницы">

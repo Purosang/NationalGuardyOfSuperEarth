@@ -4,6 +4,7 @@
   const $$ = (s) => document.querySelectorAll(s);
 
   $$('[data-emblem3d]').forEach((el) => (el.innerHTML = NG.emblem3d(el.dataset.emblem3d)));
+  $$('[data-emblem]').forEach((el) => (el.innerHTML = NG.emblem(el.dataset.emblem)));
   $$('[data-icon]').forEach((el) => (el.innerHTML = NG.icon(el.dataset.icon)));
   $$('[data-portrait]').forEach((el) => (el.innerHTML = NG.portrait(el.dataset.portrait, NG.color('tint'), 'guard')));
   $$('[data-scene]').forEach((el) => el.insertAdjacentHTML('afterbegin', NG.scene(el.dataset.scene, el.dataset.color || NG.color('tint'), 'home')));

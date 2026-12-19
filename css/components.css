@@ -28,18 +28,19 @@
 
 /* Объёмный герб: стопка слоёв */
 .emb3d { perspective: 1100px; color: var(--tint); }
-.emb3d__in { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -16deg)); will-change: transform; }
+.emb3d__in { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(calc(var(--ry, 0deg) + var(--spin, 0deg))); will-change: transform; }
 .emb3d__in > svg { position: absolute; inset: 0; }
 .emb3d__in > svg:last-child { position: relative; }
+.emb3d__back { transform: translateZ(-29px) rotateY(180deg); backface-visibility: hidden; }
 .emb3d__side path { fill: var(--side, var(--main-dark)); }
 
 /* Кнопки */
 .btn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
   padding: 18px 30px; min-height: 48px;
-  background: var(--main); color: var(--on-main);
+  background: linear-gradient(var(--fill, var(--hover)) 0 0) 0 100% / 100% 0 no-repeat var(--main); color: var(--on-main);
   font: 700 .9375rem/1.2 var(--display); text-transform: uppercase; text-align: center;
-  transition: background .25s, color .25s;
+  transition: background-size .35s var(--ease), color .25s;
 }
 .btn::before {
   content: ""; position: absolute; inset: -6px; pointer-events: none; transition: inset .3s var(--ease);
@@ -49,11 +50,11 @@
     linear-gradient(var(--c) 0 0) 100% 100% / 10px 1px, linear-gradient(var(--c) 0 0) 100% 100% / 1px 10px;
   background-repeat: no-repeat;
 }
-.btn:hover { background: var(--hover); color: var(--ink); }
+.btn:hover { background-size: 100% 100%; color: var(--ink); }
 .btn:hover::before { inset: -2px; }
-.btn--ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn--ghost { --fill: var(--main); background-color: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
 .btn--ghost::before { --c: var(--line-strong); }
-.btn--ghost:hover { background: var(--main); color: var(--on-main); }
+.btn--ghost:hover { color: var(--on-main); }
 .btn--wide { width: 100%; }
 
 /* Заголовок секции: текст, линия, засечки */
@@ -102,8 +103,8 @@
 
 /* Сетка батальонов. Переменная зарегистрирована, чтобы фон герба менялся плавно. */
 @property --emb-bg { syntax: "<color>"; inherits: true; initial-value: #08090a; }
-.bat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
-.bat-cell { background: #000; }
+.bat-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.bat-cell { position: relative; background: #000; }
 .js .bat-cell[data-reveal] { opacity: 1; }
 .js .bat-cell[data-reveal] a > * { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 90ms); }
 .js .bat-cell[data-reveal] a > :is(.bat-cell__emb, .bat-cell__text) { transition: opacity .7s var(--ease), transform .7s var(--ease), color .35s; transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s; }
@@ -140,7 +141,7 @@
 .plate { position: relative; display: block; padding: 10px 14px; border-left: 3px solid var(--accent); background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 28%, transparent), transparent); color: var(--accent); font-weight: 600; line-height: 1.35; }
 .vac-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .vac-grid--two { grid-template-columns: repeat(2, 1fr); }
-.vac-card { display: flex; }
+.vac-card { display: flex; background: radial-gradient(300px at var(--sx, 50%) var(--sy, 0), color-mix(in srgb, var(--accent) calc(var(--glow, 0) * 18%), transparent), transparent) var(--panel); }
 .vac-card a { display: flex; flex-direction: column; width: 100%; padding: 22px 0 0; transition: opacity .35s; }
 .vac-card a > * { margin-inline: 22px; }
 .vac-card__cat, .vac-card__sub { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: .9375rem; line-height: 1.3; }
@@ -204,4 +205,80 @@
 @media (max-width: 860px) {
   .rail__sound.square { left: 66px; bottom: auto; top: 8px; translate: none; }
   .anthem { left: 16px; bottom: auto; top: calc(var(--bar) + 10px); }
+}
+
+/* Новости */
+.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.news__pic { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 18px; border: 1px solid var(--line); }
+.news__pic .scene { width: 100%; height: 100%; max-width: none; transition: scale 1s var(--ease); }
+.news li:hover .scene { scale: 1.06; }
+.news time { color: var(--muted); font-size: .9375rem; }
+.news h3 { margin: 8px 0 10px; font: 600 1.1875rem/1.35 var(--body); text-transform: none; }
+.news p { color: #b9bbc0; line-height: 1.5; }
+
+.news__from { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; color: var(--accent); font-weight: 600; }
+.news__from .emb { width: 22px; flex: none; }
+.news li { position: relative; }
+.news__from::after { content: ""; position: absolute; inset: 0; }
+@media (max-width: 860px) { .news { grid-template-columns: 1fr; gap: 40px; } }
+
+/* Заголовки по словам */
+.word { display: inline-block; clip-path: inset(-.22em -.1em -.08em); }
+.word > span { display: inline-block; transform: translateY(135%) rotate(4deg); transform-origin: 0 100%; transition: transform .9s var(--ease); transition-delay: calc(var(--w) * 90ms); }
+.in .word > span, .in > .word > span, .hero h1 .word > span { transform: none; }
+.hero h1 .word > span { animation: word 1s var(--ease) both; animation-delay: calc(.15s + var(--w) * 110ms); }
+@keyframes word { from { transform: translateY(135%) rotate(4deg); } }
+.js [data-reveal="title"] { opacity: 1; transform: none; }
+
+/* Линия обегает клетку при появлении, сетка светится рядом с курсором */
+.bat-cell::before, .bat-cell::after { content: ""; position: absolute; z-index: 1; background: var(--accent); pointer-events: none; opacity: 0; }
+.bat-cell::before { left: 0; right: 0; top: 0; height: 1px; transform-origin: 0 0; }
+.bat-cell::after { top: 0; bottom: 0; right: 0; width: 1px; transform-origin: 0 0; }
+.js .bat-cell.in::before { animation: trace-x 1.5s calc(var(--i) * 160ms) var(--ease) both; }
+.js .bat-cell.in::after { animation: trace-y 1.5s calc(.35s + var(--i) * 160ms) var(--ease) both; }
+@keyframes trace-x { 0% { transform: scaleX(0); opacity: 1; } 55% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes trace-y { 0% { transform: scaleY(0); opacity: 1; } 55% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@media (hover: hover) {
+  .bat-grid:hover { background: radial-gradient(420px at var(--sx, 50%) var(--sy, 50%), var(--tint), var(--line)); }
+  .bat-cell .emb { transition: scale .5s var(--ease); }
+  .bat-cell a:hover .emb { scale: 1.08; }
+  .vac-card:hover { --glow: 1; }
+}
+
+/* Бегущая строка новостей */
+.newsline { position: relative; z-index: 2; display: flex; align-items: stretch; border-block: 1px solid var(--line); background: #000; }
+.newsline > strong { flex: none; display: grid; place-items: center; padding: 12px 22px; background: var(--main); color: var(--on-main); font: 800 .8125rem/1.2 var(--display); text-transform: uppercase; }
+.newsline__view { flex: 1; min-width: 0; overflow: hidden; mask: linear-gradient(90deg, transparent, #000 40px calc(100% - 60px), transparent); }
+.newsline__run { display: flex; width: max-content; animation: newsline 90s linear infinite; }
+.newsline:hover .newsline__run, .newsline:focus-within .newsline__run { animation-play-state: paused; }
+.newsline ul { display: flex; }
+.newsline a { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 0 26px; white-space: nowrap; transition: color .2s; }
+.newsline a:hover { color: var(--accent); }
+.newsline .emb { width: 18px; flex: none; color: var(--accent); }
+@keyframes newsline { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .newsline__view { overflow-x: auto; } }
+
+/* Плашка-сводка */
+.dispatch { --corner: var(--accent); display: flex; gap: 14px; width: 330px; padding: 10px; background: rgb(12 13 14 / .9); border: 1px solid var(--line); transition: background .25s; }
+.dispatch:hover { background: var(--panel-2); }
+.dispatch > span { transition: opacity .3s, translate .3s var(--ease); }
+.dispatch.swap > span { opacity: 0; translate: 0 8px; }
+.dispatch__pic { flex: none; width: 92px; height: 76px; overflow: hidden; }
+.dispatch__pic .scene { width: 100%; height: 100%; max-width: none; }
+.dispatch__text { min-width: 0; }
+.dispatch small { display: block; font-size: .8125rem; line-height: 1.35; color: var(--muted); }
+.dispatch small b { display: block; font-weight: 600; color: var(--accent); }
+.dispatch strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; margin-top: 3px; font-weight: 600; font-size: .9375rem; line-height: 1.3; }
+.dispatch__bar { position: absolute; left: 0; bottom: 0; width: 100%; height: 2px; background: var(--accent); transform-origin: 0 0; animation: wait var(--period) linear both; }
+.dispatch:hover .dispatch__bar, .dispatch:focus-visible .dispatch__bar { animation-play-state: paused; }
+@keyframes wait { from { transform: scaleX(0); } }
+
+/* Полоса прокрутки на кромке колонки */
+@supports (animation-timeline: scroll()) {
+  .rail::after { content: ""; position: absolute; top: 0; right: -1px; width: 2px; height: 100%; background: var(--tint); transform: scaleY(0); transform-origin: 0 0; animation: read-y linear both; animation-timeline: scroll(root); }
+  @keyframes read-y { to { transform: none; } }
+  @media (max-width: 860px) {
+    .rail::after { top: auto; right: 0; bottom: -1px; width: 100%; height: 2px; transform: scaleX(0); animation-name: read-x; }
+    @keyframes read-x { from { transform: scaleX(0); } to { transform: none; } }
+  }
 }

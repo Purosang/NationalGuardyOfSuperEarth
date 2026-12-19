@@ -21,16 +21,23 @@
     <section class="hero">
       <canvas class="hero__sky" aria-hidden="true"></canvas>
       <div class="hero__in">
-        <div class="hero__emb emb3d" data-emblem3d="guard"></div>
-        <h1>Национальная гвардия <span>Супер Земли</span></h1>
-        <p>Свобода сама себя не охраняет. Мы проверяли.</p>
+        <div class="hero__emb"><div class="emb3d" data-emblem3d="guard"></div></div>
+        <div class="hero__text">
+          <h1>Национальная гвардия <span>Супер Земли</span></h1>
+          <p>Свобода сама себя не охраняет. Мы проверяли.</p>
+        </div>
       </div>
+      <a class="dispatch dispatch--left hud" data-dispatch href="battalions.html"></a>
+      <a class="dispatch dispatch--right hud" data-dispatch href="battalions.html"></a>
     </section>
+    <div class="flyer" aria-hidden="true"><div class="emb3d" data-emblem3d="guard"></div></div>
+    <section data-newsline></section>
 
     <section class="about wrap">
-      <div class="about__emb" data-reveal="left"><div class="emb3d" data-emblem3d="guard"></div></div>
+      <div class="about__ghost" data-parallax="y" data-speed="-160" aria-hidden="true" data-emblem="guard"></div>
+      <div class="about__emb"><div class="about__slot"><div class="emb3d" data-emblem3d="guard"></div></div></div>
       <div class="about__text">
-        <h2 data-reveal>О гвардии</h2>
+        <h2 data-reveal="title">О гвардии</h2>
         <p data-reveal>Пока адские десантники несут демократию дальним звёздам, кто-то должен присматривать за домом. Этим занимаемся мы: девять батальонов, одна присяга и ни одного сомнения.</p>
         <p data-reveal>Гвардия держит рубежи Супер Земли, её колоний и тех планет, которые ещё не знают, что они её колонии. Мы приходим раньше врага, уходим позже врага и оставляем после себя порядок и пару воронок.</p>
         <p data-reveal>Управляемая демократия поручила вам почётное право выбора. Выбирать можно батальон.</p>
@@ -51,7 +58,7 @@
           <p>Генерал гвардии</p>
         </div>
         <div class="general__text">
-          <h2 data-reveal>Командующий</h2>
+          <h2 data-reveal="title">Командующий</h2>
           <p data-reveal>Гордей Непоколебимов поступил на службу рядовым и в первый же день доложил, что всё под контролем. С тех пор доклад не менялся, менялись только погоны.</p>
           <p data-reveal>В 2168 году он удержал мост через пролив Согласия с одиннадцатью бойцами и одним флагом. Флаг числится в строю до сих пор и получает довольствие.</p>
           <p data-reveal>В 2176 году лично возглавил контратаку на орбитальной верфи. Противник просил о переговорах. Генерал согласился и выслушал его до последнего патрона.</p>
@@ -62,7 +69,7 @@
     </section>
 
     <section class="home-bat" id="battalions">
-      <div class="wrap"><h2 class="home-title" data-reveal>Девять батальонов</h2></div>
+      <div class="wrap"><h2 class="home-title" data-reveal="title">Девять батальонов</h2></div>
       <ul class="bat-grid" data-battalions></ul>
     </section>
 
@@ -79,6 +86,11 @@
           <div><h3>Приведи товарища</h3><p>Служить вдвоём веселее. Втроём это уже отделение, и вам выдадут командира.</p></div>
         </a>
       </div>
+    </section>
+
+    <section class="home-news wrap">
+      <div class="sec-head" data-reveal><h2>Новости</h2></div>
+      <ul class="news" data-newscards></ul>
     </section>
 
     <section class="join">
@@ -106,6 +118,7 @@
   <script src="js/components.js"></script>
   <script src="js/layout.js"></script>
   <script src="js/anthem.js"></script>
+  <script src="js/news.js"></script>
   <script src="js/pages/home.js"></script>
   <script src="js/reveal.js"></script>
 </body>

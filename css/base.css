@@ -18,7 +18,7 @@
   --hover: var(--signal);
   --guard-line: var(--title);
   --guard-bg: var(--main);
-  --guard-flame: var(--signal);
+  --guard-flame: var(--guard-line);
 
   --green: #3ddc84;
   --ink: #08090a;

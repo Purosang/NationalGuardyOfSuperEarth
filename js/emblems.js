@@ -148,7 +148,7 @@
     for (let i = 14; i > 0; i--) {
       layers += `<svg class="emb emb3d__side" viewBox="0 0 120 169" aria-hidden="true" style="transform:translateZ(${-i * 2}px)"><path d="${OUT}"/></svg>`;
     }
-    return `<div class="emb3d__in">${layers}${NG.emblem(id)}</div>`;
+    return `<div class="emb3d__in">${NG.emblem(id, 'emb3d__back')}${layers}${NG.emblem(id)}</div>`;
   };
 
   const I = {

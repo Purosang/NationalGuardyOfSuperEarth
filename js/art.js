@@ -115,6 +115,9 @@
     );
   };
 
+  NG.sceneUrl = (kind, color, seed) =>
+    'data:image/svg+xml,' + encodeURIComponent(NG.scene(kind, color, seed).replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" '));
+
   // Портреты: общий бюст и разные головные уборы
   const FACE = '<path d="M158 186H242V262Q240 300 200 320Q160 300 158 262Z" fill="#17191c"/><path d="M158 186H188L180 306Q160 292 158 262Z" fill="#2b2e33"/>';
   const HEADS = {

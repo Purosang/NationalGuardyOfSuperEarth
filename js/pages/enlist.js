@@ -110,6 +110,7 @@
         <button class="result__again" type="button" data-again>Пройти заново</button>
       </div>`;
     resultEl.hidden = false;
+    if (NG.wake) NG.wake();
   }
 
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -74,15 +74,6 @@
 .units li::after { content: ""; position: absolute; left: 17px; top: 50%; width: 7px; height: 7px; translate: 0 -50%; rotate: 45deg; background: var(--accent); }
 .units .emb { width: 32px; flex: none; color: var(--accent); }
 
-/* Новости */
-.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-.news__pic { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 18px; border: 1px solid var(--line); }
-.news__pic .scene { width: 100%; height: 100%; max-width: none; transition: scale 1s var(--ease); }
-.news li:hover .scene { scale: 1.06; }
-.news time { color: var(--muted); font-size: .9375rem; }
-.news h3 { margin: 8px 0 10px; font: 600 1.1875rem/1.35 var(--body); text-transform: none; }
-.news p { color: #b9bbc0; line-height: 1.5; }
-
 /* Соседние батальоны */
 .bat-next { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: var(--section); margin-bottom: calc(-1 * var(--section)); background: var(--line); border-top: 1px solid var(--line); }
 .bat-next a { --emb-bg: #000; display: flex; align-items: center; gap: 24px; padding: 34px var(--gap); background: #000; font: 800 clamp(.9375rem, 2vw, 1.5rem)/1.2 var(--display); text-transform: uppercase; transition: background .35s, --emb-bg .35s, color .35s; }
@@ -113,9 +104,8 @@
   .symbols li:last-child { grid-column: 1 / -1; }
   .symbols li:last-child .symbol { aspect-ratio: 2; }
   .symbols li:last-child .emb { width: 38%; }
-  .history li, .boss, .units, .news { grid-template-columns: 1fr; }
+  .history li, .boss, .units { grid-template-columns: 1fr; }
   .history li { padding-bottom: 40px; }
-  .news { gap: 40px; }
   .bat-next a { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 20px; }
   .bat-next a:last-child { flex-direction: column-reverse; align-items: flex-end; justify-content: flex-end; }
 }
@@ -123,3 +113,11 @@
   .toc { margin-right: 130px; border-right-width: 1px; padding-right: 20px; }
   .toc ol { gap: 15px; padding-right: 0; font-size: .9375rem; }
 }
+
+/* Ленты картинок */
+.reel { display: grid; gap: 10px; overflow: hidden; padding-block: 10px; }
+.reel__row { transform: translate3d(var(--px, 0), 0, 0); }
+.reel__run { display: flex; width: max-content; margin-left: -200px; animation: reel 80s linear infinite; }
+.reel__row:nth-child(2) .reel__run { animation-direction: reverse; }
+.reel img { display: block; width: clamp(210px, 22vw, 320px); height: auto; margin-right: 10px; }
+@keyframes reel { to { transform: translateX(-50%); } }
