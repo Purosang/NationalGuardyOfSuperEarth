@@ -41,8 +41,8 @@
     });
     tilts.forEach((el, i) => {
       if (!near(tiltBoxes[i])) return;
-      el.style.setProperty('--ry', (cx * 26 + offset(tiltBoxes[i]) * 34).toFixed(2) + 'deg');
-      el.style.setProperty('--rx', (-cy * 16).toFixed(2) + 'deg');
+      el.style.setProperty('--ry', (cx * 34 - 17 + offset(tiltBoxes[i]) * 30).toFixed(2) + 'deg');
+      el.style.setProperty('--rx', (4 - cy * 18).toFixed(2) + 'deg');
     });
     if (Math.abs(mx - cx) + Math.abs(my - cy) > 0.002) ask();
   }

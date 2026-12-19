@@ -96,6 +96,7 @@
   .menu__in { padding: 88px 20px 40px; align-content: start; }
   .menu__close { left: auto; right: 8px; top: 8px; translate: none; }
   .menu__list a { padding: 10px 0; }
+  .menu__emb { top: auto; bottom: -60px; translate: none; width: 70vw; }
   .crumbs { padding: 20px 0 0; }
   .footer { padding-bottom: 88px; }
   .footer__end { padding-right: 0; }

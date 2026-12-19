@@ -96,5 +96,42 @@
 
 @media (max-width: 860px) {
   .dialog { padding: 28px 22px; }
-  .sec-head { gap: 14px; }
+  .sec-head { flex-direction: column; align-items: stretch; gap: 16px; }
+  .sec-head::after { flex: none; }
+}
+
+/* Сетка батальонов. Переменная зарегистрирована, чтобы фон герба менялся плавно. */
+@property --emb-bg { syntax: "<color>"; inherits: true; initial-value: #08090a; }
+.bat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+.bat-cell { background: #000; }
+.js .bat-cell[data-reveal] { opacity: 1; }
+.js .bat-cell[data-reveal] a > * { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: calc(var(--i) * 90ms); }
+.js .bat-cell[data-reveal] a > :is(.bat-cell__emb, .bat-cell__text) { transition: opacity .7s var(--ease), transform .7s var(--ease), color .35s; transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms), 0s; }
+.js .bat-cell[data-reveal].in a > * { opacity: 1; transform: none; }
+.bat-cell a {
+  --emb-bg: #000;
+  display: flex; flex-direction: column; align-items: center; height: 100%; min-height: 430px;
+  padding: clamp(36px, 4vw, 60px) 24px 0; text-align: center;
+  color: var(--text); transition: background .35s, --emb-bg .35s, color .35s;
+}
+.bat-cell__emb { width: 104px; margin-bottom: 34px; color: var(--accent); transition: color .35s; }
+.bat-cell strong { font: 800 clamp(1.0625rem, 1.7vw, 1.4375rem)/1.2 var(--display); text-transform: uppercase; }
+.bat-cell__text { max-width: 30ch; margin: 14px 0 36px; font-size: 1rem; line-height: 1.45; color: var(--muted); }
+.bat-cell__num { margin-top: auto; padding: 5px 12px; border: 1px solid var(--line-strong); border-bottom: 0; font-weight: 600; font-size: .9375rem; line-height: 1.4; }
+.bat-cell a:focus-visible { outline-offset: -6px; }
+@media (hover: hover) {
+  .bat-cell a:hover { background: var(--accent); --emb-bg: var(--accent); color: var(--ink); }
+  .bat-cell a:hover .bat-cell__emb, .bat-cell a:hover .bat-cell__text { color: var(--ink); }
+  .bat-cell a:hover .bat-cell__num { border-color: var(--ink); }
+}
+.bat-cell a:active { background: var(--accent); --emb-bg: var(--accent); color: var(--ink); }
+.bat-cell a:active :is(.bat-cell__emb, .bat-cell__text) { color: var(--ink); }
+
+@media (max-width: 860px) {
+  .bat-grid { grid-template-columns: repeat(2, 1fr); }
+  .bat-cell a { min-height: 330px; padding: 32px 10px 0; }
+  .bat-cell__emb { width: 76px; margin-bottom: 24px; }
+  .bat-cell strong { font-size: .875rem; }
+  .bat-cell__text { margin-bottom: 26px; font-size: .9375rem; }
+  .bat-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
