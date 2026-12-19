@@ -7,12 +7,15 @@
     {
       q: 'Чем хотите заниматься?',
       a: [
-        { t: 'Наступать', icon: 'capsule', score: { zalp: 3, dovod: 2 } },
-        { t: 'Стрелять издалека', icon: 'shell', score: { pochta: 3, dovod: 2, vzor: 1 } },
+        { t: 'Наступать', icon: 'capsule', score: { zalp: 3, dovod: 2, abordazh: 1 } },
+        { t: 'Стрелять издалека', icon: 'shell', score: { pochta: 3, dovod: 2, vzor: 1, nebo: 2 } },
         { t: 'Чинить и разбирать', icon: 'wrench', score: { press: 3, dovod: 1 } },
         { t: 'Спасать людей', icon: 'heart', score: { nyanya: 4 } },
         { t: 'Наблюдать и молчать', icon: 'moon', score: { noch: 5, vzor: 1, sadovnik: 1 } },
         { t: 'Наводить порядок в бумагах', icon: 'doc', score: { kopiya: 4 } },
+        { t: 'Строить с нуля', icon: 'bridge', score: { most: 5 } },
+        { t: 'Говорить на всю систему', icon: 'horn', score: { efir: 5 } },
+        { t: 'Кормить голодных', icon: 'pot', score: { kasha: 5 } },
       ],
     },
     {
@@ -21,6 +24,8 @@
         { t: 'Терминиды', icon: 'bug', score: { sadovnik: 3 } },
         { t: 'Автоматоны', icon: 'gear', score: { press: 3, dovod: 1 } },
         { t: 'Иллюминаты', icon: 'eye', score: { vzor: 3 } },
+        { t: 'Всё, что летает без спроса', icon: 'flak', score: { nebo: 4, abordazh: 1 } },
+        { t: 'Жара', icon: 'snow', score: { merzlota: 5 } },
         { t: 'Все сразу, я не разборчив', icon: 'target', score: { zalp: 2, dovod: 3, pochta: 1 } },
       ],
     },
@@ -32,6 +37,7 @@
         { t: 'Замру и послушаю', icon: 'moon', score: { noch: 3, sadovnik: 1, vzor: 1 } },
         { t: 'Спрошу, не ранен ли кто', icon: 'heart', score: { nyanya: 2 } },
         { t: 'Составлю акт о шорохе', icon: 'doc', score: { kopiya: 2, press: 1 } },
+        { t: 'Постучу и войду', icon: 'hook', score: { abordazh: 5 } },
       ],
     },
     {

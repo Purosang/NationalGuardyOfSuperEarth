@@ -112,10 +112,57 @@
       '<circle class="c" cx="44" cy="91" r="7.5"/><circle class="c" cx="76" cy="91" r="7.5"/>' +
       '<circle class="b" cx="46.5" cy="88.5" r="2.5"/><circle class="b" cx="78.5" cy="88.5" r="2.5"/>' +
       '<path class="b" d="M54 98H66L60 112Z"/><path class="bs" stroke-width="3" d="M46 116L60 125L74 116M50 125L60 131.5L70 125"/>',
+
+    // Вышка и расходящиеся волны
+    efir: () =>
+      mirror('<path class="cs" stroke-width="5" d="M46 40Q37 54 46 68M36 31Q19 54 36 77M26 22Q2 54 26 86"/>') +
+      '<path class="cs" stroke-width="4" d="M60 60L42 126M60 60L78 126M50 98H70M46 112H74M54 84L72 106M66 84L48 106"/>' +
+      '<circle class="c" cx="60" cy="54" r="8.5"/><path class="c" d="M36 123H84V130H36ZM48 135H72L60 146Z"/>',
+
+    // Подвесной мост над рекой
+    most: () =>
+      '<path class="c" d="M60 18L63.5 27H73L65.5 33L68 42L60 36.5L52 42L54.5 33L47 27H56.5Z"/>' +
+      mirror('<path class="c" d="M29 46H39V112H29ZM26 42H42V48H26Z"/>') +
+      '<path class="cs" stroke-width="3.5" d="M6 72L34 46Q60 100 86 46L114 72"/>' +
+      '<path class="cs" stroke-width="2.2" d="M46 65V88M53 71V88M60 73V88M67 71V88M74 65V88M22 58V88M98 58V88"/>' +
+      '<path class="c" d="M8 84H112V93H8Z"/>' +
+      '<path class="cs" stroke-width="4" d="M44 106Q52 100 60 106T76 106M30 120Q40 113 50 120T70 120T90 120M44 134Q52 128 60 134T76 134"/>',
+
+    // Спаренная зенитка и падающая машина
+    nebo: () =>
+      mirror('<path class="c" d="M57 98L39 34L31 36L46 100ZM26 29L40 25L43 35L29 39Z"/>') +
+      '<path class="c" transform="rotate(180 60 46)" d="M60 26L64 40L76 49V54L64 51L62.5 60L67 64V67L60 65L53 67V64L57.5 60L56 51L44 54V49L56 40Z"/>' +
+      '<path class="c" d="M42 92H78L90 116H30Z"/><circle class="b" cx="60" cy="102" r="8"/><circle class="c" cx="60" cy="102" r="3.5"/>' +
+      '<path class="c" d="M24 120H96V127H24ZM40 131H80V136H40ZM52 140H68V144H52Z"/>',
+
+    // Котёл с паром
+    kasha: () =>
+      '<path class="cs" stroke-width="5.5" d="M42 60Q33 52 42 43T42 25M60 60Q51 52 60 43T60 25M78 60Q69 52 78 43T78 25"/>' +
+      mirror('<path class="cs" stroke-width="5" d="M30 86H19V99H32"/>') +
+      '<path class="c" d="M22 66H98V75H22ZM28 79H92V88Q92 126 60 126Q28 126 28 88Z"/>' +
+      '<path class="b" d="M60 84L64.5 96H77L67 103.5L70.5 115L60 108L49.5 115L53 103.5L43 96H55.5Z"/>' +
+      '<path class="c" d="M46 146Q44 136 51 131Q54 137 60 129Q70 135 74 146Z"/>',
+
+    // Снежинка над ледяным хребтом
+    merzlota: () => {
+      let s = '';
+      for (let i = 0; i < 6; i++) s += `<path class="cs" stroke-width="5" transform="rotate(${i * 60} 60 61)" d="M60 61V28M60 45L50 37M60 45L70 37"/>`;
+      return (
+        s + '<circle class="b" cx="60" cy="61" r="5"/>' +
+        '<path class="c" d="M4 130L34 100L48 114L60 102L72 114L86 100L116 130V160H4Z"/>' +
+        '<path class="bs" stroke-width="3" d="M22 124L34 112L44 122M98 124L86 112L76 122M48 130L60 118L72 130"/>'
+      );
+    },
+
+    // Абордажная кошка
+    abordazh: () =>
+      '<circle class="cs" cx="60" cy="34" r="9" stroke-width="5"/><path class="c" d="M55 43H65V108H55ZM40 52H80V60H40Z"/>' +
+      mirror('<path class="cs" stroke-width="8" d="M60 108Q32 106 30 80"/><path class="c" d="M18 86L29 62L43 84Z"/>') +
+      '<path class="c" d="M50 108H70L60 138Z"/><path class="b" d="M58.5 66H61.5V100H58.5Z"/>',
   };
 
   // Гербы с полностью залитым полем
-  const SOLID = { dovod: 1, sadovnik: 1, pochta: 1 };
+  const SOLID = { dovod: 1, sadovnik: 1, pochta: 1, most: 1, kasha: 1 };
 
   NG.emblem = function (id, cls) {
     const k = 'emb' + ++uid;
@@ -184,6 +231,11 @@
     cup: '<path d="M5 8H17V15L14 19H8L5 15ZM17 10H21V14H17M8 2V5M11 2V5M14 2V5"/>',
     coin: '<circle cx="12" cy="12" r="9"/><path d="M12 6L16 11H13.5V17H10.5V11H8Z"/>',
     lock: '<path d="M5 11H19V21H5ZM8 11V7L10 4H14L16 7V11M12 15V17.5"/>',
+    bridge: '<path d="M2 16H22M7 5V21M17 5V21M2 11L7 5Q12 18 17 5L22 11"/>',
+    flak: '<path d="M10 14L5 3M14 14L19 3M7 14H17L20 20H4ZM12 4V9"/>',
+    pot: '<path d="M3 10H21M5 10V16Q5 20 9 20H15Q19 20 19 16V10M9 7Q7.500 5 9 3M15 7Q13.500 5 15 3"/>',
+    snow: '<path d="M12 2V22M3.500 7L20.500 17M20.500 7L3.500 17M9 4L12 7L15 4M9 20L12 17L15 20"/>',
+    hook: '<circle cx="12" cy="4.500" r="2.500"/><path d="M12 7V21M8 10H16M3 13Q4 20 12 21Q20 20 21 13M3 13L2 17M3 13L7 15M21 13L22 17M21 13L17 15"/>',
     check: '<path d="M4 12.5L9.5 18L20 6.5" stroke-width="2.6"/>',
   };
   NG.icon = (name, cls) =>

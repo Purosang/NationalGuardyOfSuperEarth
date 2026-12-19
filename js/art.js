@@ -99,18 +99,80 @@
     },
   };
 
+  Object.assign(SCENES, {
+    antenna: (c) => {
+      const mast = (x, k) => {
+        let s = `<g transform="translate(${x} 300) scale(${k})"><path d="M0 -170L-30 0M0 -170L30 0M-9 -120H9M-18 -70H18M-25 -30H25M-9 -120L18 -70L-25 -30M9 -120L-18 -70L25 -30" stroke="#060607" stroke-width="6" fill="none"/><circle cy="-174" r="8" fill="${c}"/>`;
+        for (let i = 1; i < 5; i++) s += `<path d="M${-i * 19} ${-174 - i * 15}Q${-i * 32} -174 ${-i * 19} ${-174 + i * 15}M${i * 19} ${-174 - i * 15}Q${i * 32} -174 ${i * 19} ${-174 + i * 15}" stroke="${c}" stroke-width="5" fill="none" opacity="${1 - i * 0.2}"/>`;
+        return s + '</g>';
+      };
+      return mast(120, 0.75) + mast(540, 0.85) + mast(330, 1.25);
+    },
+    bridge: (c) => {
+      let s = `<path d="M-10 238H650V254H-10Z" fill="#060607"/>`;
+      for (const x of [170, 470]) s += `<path d="M${x - 11} 70H${x + 11}V340H${x - 11}ZM${x - 18} 62H${x + 18}V74H${x - 18}Z" fill="#060607"/><circle cx="${x}" cy="54" r="5" fill="${c}"/>`;
+      s += '<path d="M-10 180L170 74Q320 330 470 74L650 180" stroke="#060607" stroke-width="7" fill="none"/>';
+      for (let x = 200; x < 450; x += 25) {
+        const t = (x - 170) / 300;
+        s += `<path d="M${x} ${(74 + 512 * t * (1 - t)) | 0}V240" stroke="#060607" stroke-width="3"/>`;
+      }
+      for (let x = 10; x < 640; x += 42) s += `<path d="M${x} 243h16v5h-16Z" fill="${c}"/>`;
+      return s + '<path d="M250 238V212H296V222H312V238ZM350 238V212H396V222H412V238Z" fill="#060607"/>';
+    },
+    flak: (c, r) => {
+      let s = '';
+      for (let i = 0; i < 4; i++) {
+        const x = 90 + i * 155, dx = (r() * 160 - 80) | 0;
+        s += `<path d="M${x} 285L${x + dx} 20" stroke="${c}" stroke-width="4" stroke-dasharray="20 16"/><path d="M${x + 12} 285L${x + dx + 26} 20" stroke="${c}" stroke-width="4" stroke-dasharray="20 16" stroke-dashoffset="18"/>`;
+        s += `<path d="M${x - 34} 306L${x - 20} 282H${x + 32}L${x + 46} 306Z" fill="#060607"/>`;
+      }
+      for (let i = 0; i < 6; i++) {
+        const x = (50 + i * 105 + r() * 30) | 0, y = (40 + r() * 90) | 0, k = 12 + r() * 14;
+        s += `<circle cx="${x}" cy="${y}" r="${k * 1.7 | 0}" fill="${c}" opacity=".25"/><circle cx="${x}" cy="${y}" r="${k * 0.7 | 0}" fill="${c}"/>`;
+      }
+      return s + '<path d="M390 90L440 70L500 84L470 96L490 116L450 104L420 112Z" fill="#060607"/><path d="M150 60L185 46L228 56L206 64L220 80L192 70L170 76Z" fill="#060607"/>';
+    },
+    supply: (c, r) => {
+      let s = '';
+      for (let i = 0; i < 5; i++) {
+        const x = 70 + i * 122 + r() * 30, y = 70 + r() * 110, k = 0.6 + r() * 0.6;
+        s += `<g transform="translate(${x | 0} ${y | 0}) scale(${k.toFixed(2)}) rotate(${(r() * 14 - 7) | 0})"><path d="M-58 0Q-52 -56 0 -58Q52 -56 58 0Q44 -12 29 0Q14 -12 0 0Q-14 -12 -29 0Q-44 -12 -58 0Z" fill="${c}"/><path d="M0 -58Q52 -56 58 0Q44 -12 29 0Q26 -40 0 -58Z" fill="#000" opacity=".3"/><path d="M-57 0L-18 62M57 0L18 62M-28 0L-8 62M28 0L8 62" stroke="#060607" stroke-width="3"/><path d="M-26 60H26V104H-26Z" fill="#060607"/><path d="M-5 66H5V77H16V87H5V98H-5V87H-16V77H-5Z" fill="${c}"/></g>`;
+      }
+      return s;
+    },
+    snow: (c, r) => {
+      let s = '';
+      for (const [x, y, w] of [[130, 120, 170], [520, 100, 190], [320, 150, 180]])
+        s += `<path d="M${x} ${y}L${x + w} 320H${x - w}Z" fill="#101316"/><path d="M${x} ${y}L${x + w * 0.36} ${y + (320 - y) * 0.36}L${x + w * 0.16} ${y + (320 - y) * 0.3}L${x} ${y + (320 - y) * 0.46}L${x - w * 0.14} ${y + (320 - y) * 0.3}L${x - w * 0.36} ${y + (320 - y) * 0.36}Z" fill="${c}" opacity=".85"/>`;
+      for (let i = 0; i < 80; i++) s += `<circle cx="${(r() * 640) | 0}" cy="${(r() * 330) | 0}" r="${(1 + r() * 2.6).toFixed(1)}" fill="#fff" opacity="${(0.3 + r() * 0.6).toFixed(2)}"/>`;
+      return s;
+    },
+    orbit: (c, r) => {
+      let s = '';
+      for (let i = 0; i < 60; i++) s += `<circle cx="${(r() * 640) | 0}" cy="${(r() * 260) | 0}" r="${(0.6 + r() * 1.4).toFixed(1)}" fill="#fff" opacity="${(0.3 + r() * 0.6).toFixed(2)}"/>`;
+      const x = (r() * 60) | 0;
+      return (
+        s + `<circle cx="320" cy="860" r="590" fill="#0b0f0c"/><circle cx="320" cy="860" r="590" fill="${c}" opacity=".28"/><circle cx="320" cy="860" r="590" fill="none" stroke="${c}" stroke-width="4"/>` +
+        `<g transform="translate(${x} 0)"><path d="M300 110L360 84H500L560 100L580 128L540 150H380L310 138Z" fill="#17201a"/><path d="M400 84L412 56H456L466 84ZM330 138L350 168H470L500 150Z" fill="#0d120e"/><path d="M380 108H396V114H380ZM410 108H426V114H410ZM440 108H456V114H440ZM470 108H486V114H470Z" fill="${c}"/></g>` +
+        `<path d="M${170 + x} 190Q${240 + x} 120 ${312 + x} 128" stroke="${c}" stroke-width="3" fill="none"/><g transform="translate(${140 + x} 200) rotate(-28)"><path d="M-52 -14H20L48 0L20 14H-52L-40 0Z" fill="#17201a"/><path d="M-20 -14L-44 -36H-28L4 -14ZM-20 14L-44 36H-28L4 14Z" fill="#0d120e"/><path d="M14 -6H28L38 0H14Z" fill="${c}"/><path d="M-54 -7L-84 0L-54 7Z" fill="${c}" opacity=".8"/></g>`
+      );
+    },
+  });
+  const NO_PLANET = { night: 1, archive: 1, orbit: 1, bridge: 1 };
+  const NO_GROUND = { archive: 1, orbit: 1 };
+
   NG.scene = function (kind, color, seed) {
     const r = rng(kind + (seed || ''));
     const k = 'sc' + ++uid;
     const px = 120 + r() * 400, pr = 60 + r() * 60;
-    const planet = kind === 'night' || kind === 'archive' ? '' : `<circle cx="${px | 0}" cy="${(90 + r() * 60) | 0}" r="${pr | 0}" fill="${color}" opacity=".16"/>`;
+    const planet = NO_PLANET[kind] ? '' : `<circle cx="${px | 0}" cy="${(90 + r() * 60) | 0}" r="${pr | 0}" fill="${color}" opacity=".16"/>`;
     return (
       `<svg class="scene" viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">` +
       `<linearGradient id="${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#08090a"/><stop offset=".85" stop-color="${color}" stop-opacity=".42"/><stop offset="1" stop-color="${color}" stop-opacity=".2"/></linearGradient>` +
       `<path d="M0 0H640V360H0Z" fill="#08090a"/><path d="M0 0H640V360H0Z" fill="url(#${k})"/>${planet}` +
-      (kind === 'archive' ? '' : ridge(r, 270, 90, 70, '#141517')) +
+      (NO_GROUND[kind] ? '' : ridge(r, 270, 90, 70, '#141517')) +
       SCENES[kind](color, r) +
-      (kind === 'archive' ? '' : ridge(r, 325, 34, 44, '#08090a')) +
+      (NO_GROUND[kind] ? '' : ridge(r, 325, 34, 44, '#08090a')) +
       '</svg>'
     );
   };
@@ -163,6 +225,41 @@
       `<path d="M142 240Q134 112 200 108Q266 112 258 240L240 308L200 328L160 308Z" fill="#141318"/><path d="M142 240Q134 112 200 108L180 318L160 308Z" fill="#262430"/>` +
       `<path d="M160 214Q178 202 194 218Q178 232 160 214ZM240 214Q222 202 206 218Q222 232 240 214Z" fill="${c}"/>` +
       '<path d="M90 252H310V300H90Z" fill="#050506"/>',
+    headset: (c) =>
+      FACE +
+      `<path d="M154 222V176Q166 124 204 124Q250 130 246 222L236 180Q200 186 178 166L163 222Z" fill="#2b272c"/>` +
+      `<path d="M168 218H192V228H168ZM208 218H232V228H208Z" fill="#050506"/><path d="M174 221H187V226H174ZM214 221H227V226H214Z" fill="${c}"/>` +
+      `<path d="M150 214Q142 108 200 106Q258 108 250 214" stroke="#3d4147" stroke-width="10" fill="none"/><path d="M132 202H162V254H132ZM238 202H268V254H238Z" fill="#1d2024"/><path d="M132 202H141V254H132ZM259 202H268V254H259Z" fill="${c}"/>` +
+      `<path d="M146 254Q150 290 184 290" stroke="#3d4147" stroke-width="5" fill="none"/><path d="M180 282H202V297H180Z" fill="${c}"/>`,
+    hardhat: (c) =>
+      FACE +
+      `<path d="M166 212H234V222H166Z" fill="#050506"/><path d="M172 214H190V219H172ZM210 214H228V219H210Z" fill="#f3f2ee"/>` +
+      '<path d="M168 262Q184 248 200 256Q216 248 232 262Q222 278 200 268Q178 278 168 262Z" fill="#3a352f"/><path d="M186 290H214" stroke="#050506" stroke-width="4"/>' +
+      `<path d="M140 182Q142 108 200 104Q258 108 260 182Z" fill="${c}"/><path d="M200 104Q258 108 260 182H214Z" fill="#000" opacity=".28"/><path d="M190 98H210V182H190Z" fill="${c}"/><path d="M190 98H194V182H190ZM206 98H210V182H206Z" fill="#000" opacity=".35"/>` +
+      `<path d="M126 180H274L262 198H138Z" fill="${c}"/><path d="M138 192H262L258 200H142Z" fill="#050506"/>`,
+    visor: (c) =>
+      `<path d="M138 262V180Q142 106 200 102Q258 106 262 180V262L236 314L200 328L164 314Z" fill="#1d2126"/><path d="M138 262V180Q142 106 200 102L178 320L164 314Z" fill="#363c44"/>` +
+      `<path d="M146 178H254V236Q254 256 234 256H166Q146 256 146 236Z" fill="#050506"/><path d="M154 186H246V234Q246 248 232 248H168Q154 248 154 234Z" fill="${c}" opacity=".85"/><path d="M154 186H206L172 248H168Q154 248 154 234Z" fill="#fff" opacity=".4"/>` +
+      `<circle cx="218" cy="216" r="15" fill="none" stroke="#050506" stroke-width="3"/><path d="M218 194V206M218 226V238M196 216H208M228 216H240" stroke="#050506" stroke-width="3"/>` +
+      '<path d="M178 276H222M184 290H216" stroke="#050506" stroke-width="5"/><path d="M124 186H140V256H124ZM260 186H276V256H260Z" fill="#26292e"/>' +
+      `<path d="M266 186L274 92" stroke="#3d4147" stroke-width="4"/><circle cx="274" cy="90" r="5" fill="${c}"/>`,
+    chef: (c) =>
+      FACE +
+      `<path d="M150 190V160Q112 150 120 116Q132 84 166 94Q184 64 214 80Q250 70 264 100Q290 124 250 160V190Z" fill="#e9e6e0"/><path d="M150 190V160Q112 150 120 116Q132 84 166 94Q160 130 176 190Z" fill="#fff"/><path d="M200 96V150M228 100V150" stroke="#b8b3aa" stroke-width="4"/>` +
+      `<path d="M148 180H252V198H148Z" fill="${c}"/><path d="M168 216H192V226H168ZM208 216H232V226H208Z" fill="#050506"/><path d="M173 219H187V224H173ZM213 219H227V224H213Z" fill="#f3f2ee"/><path d="M180 276Q200 290 220 276" stroke="#050506" stroke-width="5" fill="none"/>` +
+      `<path d="M150 316L200 344L250 316L240 352L200 366L160 352Z" fill="${c}"/>`,
+    ushanka: (c) =>
+      FACE +
+      `<path d="M166 212H192V222H166ZM208 212H234V222H208Z" fill="#050506"/><path d="M172 215H187V220H172ZM213 215H228V220H213Z" fill="${c}"/>` +
+      '<path d="M134 190Q128 104 200 100Q272 104 266 190Z" fill="#23262a"/><path d="M134 190Q128 104 200 100L184 190Z" fill="#33383d"/>' +
+      '<path d="M126 170L138 162L148 172L158 164V268L146 286L130 274L122 250ZM274 170L262 162L252 172L242 164V268L254 286L270 274L278 250Z" fill="#8f9598"/>' +
+      '<path d="M140 148L152 142L164 150L176 142L188 150L200 142L212 150L224 142L236 150L248 142L260 148V196L248 202L236 194L224 202L212 194L200 202L188 194L176 202L164 194L152 202L140 196Z" fill="#b4babd"/>' +
+      `<path d="M200 152L205 166H220L208 175L212 189L200 180L188 189L192 175L180 166H195Z" fill="#22252a"/><path d="M148 276Q200 300 252 276L256 318Q200 346 144 318Z" fill="${c}"/><path d="M146 296Q200 320 254 296" stroke="#000" stroke-width="5" fill="none" opacity=".3"/>`,
+    space: (c) =>
+      `<circle cx="200" cy="216" r="106" fill="#22272b"/><path d="M200 110A106 106 0 0 0 150 310L178 130Z" fill="#3b4248"/>` +
+      `<path d="M126 206Q128 146 200 144Q272 146 274 206V230Q272 286 200 290Q128 286 126 230Z" fill="#050506"/><path d="M136 208Q138 156 200 154Q262 156 264 208V228Q262 276 200 280Q138 276 136 228Z" fill="${c}" opacity=".3"/>` +
+      `<path d="M146 206Q150 164 196 162L162 262Q144 250 146 206Z" fill="${c}" opacity=".75"/><path d="M234 178Q252 190 252 214" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>` +
+      `<path d="M86 200H104V246H86ZM296 200H314V246H296Z" fill="${c}"/><path d="M142 314H258V340H142Z" fill="#3b4248"/><path d="M142 322H258V328H142Z" fill="#050506"/><path d="M110 270Q96 330 130 372M290 270Q304 330 270 372" stroke="#3b4248" stroke-width="10" fill="none"/>`,
   };
 
   NG.portrait = function (look, color, emblemId) {
