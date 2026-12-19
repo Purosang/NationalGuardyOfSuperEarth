@@ -1,0 +1,100 @@
+/* Общие элементы интерфейса */
+
+/* Уголки по краям */
+.hud { position: relative; }
+.hud::before {
+  content: ""; position: absolute; inset: -1px; pointer-events: none; z-index: 1;
+  --c: var(--corner, var(--line-strong)); --s: var(--corner-size, 10px);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / var(--s) 1px, linear-gradient(var(--c) 0 0) 0 0 / 1px var(--s),
+    linear-gradient(var(--c) 0 0) 100% 0 / var(--s) 1px, linear-gradient(var(--c) 0 0) 100% 0 / 1px var(--s),
+    linear-gradient(var(--c) 0 0) 0 100% / var(--s) 1px, linear-gradient(var(--c) 0 0) 0 100% / 1px var(--s),
+    linear-gradient(var(--c) 0 0) 100% 100% / var(--s) 1px, linear-gradient(var(--c) 0 0) 100% 100% / 1px var(--s);
+  background-repeat: no-repeat;
+}
+.panel { background: var(--panel); border: 1px solid var(--line); }
+
+/* Гербы */
+.emb { width: 100%; height: auto; overflow: visible; }
+.emb .c { fill: currentColor; }
+.emb .b { fill: var(--emb-bg); }
+.emb .cs { stroke: currentColor; fill: none; }
+.emb .bs { stroke: var(--emb-bg); fill: none; }
+.emb .inv .c { fill: var(--emb-bg); }
+.emb .inv .b { fill: currentColor; }
+.emb .inv .cs { stroke: var(--emb-bg); }
+.emb .inv .bs { stroke: currentColor; }
+.ico { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: square; }
+
+/* Объёмный герб: стопка слоёв */
+.emb3d { perspective: 1100px; color: var(--yellow); }
+.emb3d__in { position: relative; transform-style: preserve-3d; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, -16deg)); will-change: transform; }
+.emb3d__in > svg { position: absolute; inset: 0; }
+.emb3d__in > svg:last-child { position: relative; }
+.emb3d__side path { fill: var(--side, var(--yellow-dark)); }
+
+/* Кнопки */
+.btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  padding: 18px 30px; min-height: 48px;
+  background: var(--yellow); color: var(--ink);
+  font: 700 .9375rem/1.2 var(--display); text-transform: uppercase; text-align: center;
+  transition: background .25s, color .25s;
+}
+.btn::before {
+  content: ""; position: absolute; inset: -6px; pointer-events: none; transition: inset .3s var(--ease);
+  --c: var(--yellow);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / 10px 1px, linear-gradient(var(--c) 0 0) 0 0 / 1px 10px,
+    linear-gradient(var(--c) 0 0) 100% 100% / 10px 1px, linear-gradient(var(--c) 0 0) 100% 100% / 1px 10px;
+  background-repeat: no-repeat;
+}
+.btn:hover { background: var(--text); }
+.btn:hover::before { inset: -2px; }
+.btn--ghost { background: transparent; color: var(--text); box-shadow: inset 0 0 0 1px var(--line-strong); }
+.btn--ghost::before { --c: var(--line-strong); }
+.btn--ghost:hover { background: var(--yellow); color: var(--ink); }
+.btn--wide { width: 100%; }
+
+/* Заголовок секции: текст, линия, засечки */
+.sec-head { display: flex; align-items: center; gap: 20px; margin-bottom: clamp(32px, 5vw, 60px); }
+.sec-head h2 { color: var(--accent); font-size: clamp(1.375rem, 3.2vw, 2.5rem); }
+.sec-head::after {
+  content: ""; flex: 1; min-width: 24px; height: 3px;
+  background:
+    linear-gradient(var(--accent) 0 0) 0 50% / 8px 3px,
+    linear-gradient(var(--accent) 0 0) 100% 50% / 8px 3px,
+    linear-gradient(var(--line-strong) 0 0) 50% 50% / calc(100% - 32px) 1px;
+  background-repeat: no-repeat;
+}
+.js .sec-head[data-reveal]::after { clip-path: inset(0 100% 0 0); transition: clip-path 1.2s .25s var(--ease); }
+.js .sec-head[data-reveal].in::after { clip-path: inset(0); }
+
+.page-title { font-size: clamp(1.75rem, 5.6vw, 4.25rem); font-weight: 900; }
+.lead { max-width: 58ch; color: var(--muted); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); }
+
+/* Огромный полупрозрачный текст на фоне */
+.ghost-text {
+  position: absolute; left: 0; z-index: -1; pointer-events: none; user-select: none; white-space: nowrap;
+  font: 900 clamp(6rem, 21vw, 21rem)/.9 var(--display); text-transform: uppercase; color: #101114;
+  transform: translate3d(var(--px, 0), 0, 0);
+}
+
+/* Диалог и всплывающее сообщение */
+.dialog { width: min(520px, 100% - 40px); margin: auto; padding: 40px; border: 1px solid var(--line); background: var(--panel); color: var(--text); overflow: visible; }
+.dialog.hud { position: fixed; }
+.dialog::backdrop { background: rgb(0 0 0 / .78); backdrop-filter: blur(6px); }
+.dialog h2 { margin-bottom: 18px; font-size: 1.375rem; color: var(--yellow); }
+.dialog p { color: #c9cacc; }
+.dialog form { margin-top: 28px; }
+.toast {
+  position: fixed; left: calc(var(--rail) + 18px); bottom: 18px; z-index: 60; max-width: min(380px, 100vw - 110px);
+  padding: 16px 20px; background: var(--panel-2); border: 1px solid var(--line-strong);
+  opacity: 0; translate: 0 16px; visibility: hidden; transition: opacity .3s, translate .3s var(--ease), visibility .3s;
+}
+.toast.show { opacity: 1; translate: none; visibility: visible; }
+
+@media (max-width: 860px) {
+  .dialog { padding: 28px 22px; }
+  .sec-head { gap: 14px; }
+}
