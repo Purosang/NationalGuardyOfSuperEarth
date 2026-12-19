@@ -1,0 +1,115 @@
+// Страница батальона: собирается из данных по ?id=...
+(function () {
+  const NG = window.NG;
+  const main = document.getElementById('main');
+  const b = NG.battalion(NG.param('id'));
+  if (!b) {
+    NG.notFound(main, 'Такого батальона нет', 'battalions.html', 'Все батальоны');
+    return;
+  }
+
+  document.title = `${b.name}. Национальная гвардия Супер Земли`;
+  document.body.style.setProperty('--accent', b.color);
+
+  const list = NG.battalions;
+  const at = list.indexOf(b);
+  const prev = list[(at + list.length - 1) % list.length];
+  const next = list[(at + 1) % list.length];
+  const jobs = NG.vacancies.filter((v) => v.bats.includes(b.id));
+  const c = b.commander;
+
+  const SECTIONS = [
+    ['about', 'О батальоне'],
+    ['symbols', 'Символика'],
+    ['history', 'История'],
+    ['commander', 'Командир'],
+    ['structure', 'Структура'],
+    ['vacancies', 'Вакансии'],
+    ['news', 'Новости'],
+  ];
+  const section = (id, body) =>
+    `<section id="${id}" class="bat-sec"><div class="sec-head" data-reveal><h2>${SECTIONS.find((s) => s[0] === id)[1]}</h2></div>${body}</section>`;
+  const symbol = (art, label, i, style) =>
+    `<li data-reveal style="--i:${i}"><div class="symbol hud panel" style="${style || ''}">${art}</div>${label}</li>`;
+
+  main.innerHTML = `
+    <header class="bat-hero">
+      <div class="bat-hero__bg" data-parallax="y" data-speed="-90">${NG.scene(b.scene, b.color, b.id)}</div>
+      <div class="bat-hero__ghost" aria-hidden="true">${NG.emblem(b.id)}</div>
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li><li><a href="battalions.html">Батальоны</a></li><li aria-current="page">${b.name}</li></ol></nav>
+        <div class="bat-hero__in">
+          <div class="bat-hero__main">
+            <div class="bat-hero__emb">${NG.emblem(b.id)}</div>
+            <h1>${b.name}</h1>
+            <p>${b.full}</p>
+          </div>
+          <dl class="bat-card hud panel">
+            <div class="bat-card__row"><dt>Номер части</dt><dd class="bat-card__num">${b.num}</dd></div>
+            <div><dt>Командир</dt><dd class="bat-card__name">${c.name}</dd></div>
+            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree"><li style="color:var(--yellow)">${NG.emblem('guard')}<span>Национальная гвардия</span></li><li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
+            <div><dt>Девиз</dt><dd>${b.motto}</dd></div>
+          </dl>
+        </div>
+      </div>
+    </header>
+
+    <div class="wrap bat-body">
+      <div class="bat-body__main">
+        ${section('about', b.about.map((p, i) => `<p class="${i ? '' : 'bat-first'}" data-reveal>${p}</p>`).join(''))}
+
+        ${section('symbols', `<ul class="symbols">
+          ${symbol(NG.emblem(b.id), 'Парадный шеврон', 0)}
+          ${symbol(NG.emblem(b.id), 'Полевой шеврон', 1, `color:${b.field};--emb-bg:#26272a`)}
+          ${symbol(NG.emblemFlag(b.id), 'Флаг', 2)}
+        </ul>`)}
+
+        ${section('history', `<ol class="history">${b.history
+          .map(([t, d, text]) => `<li data-reveal><div><h3>${t}</h3><span>${d}</span></div><p>${text}</p></li>`)
+          .join('')}</ol>`)}
+
+        ${section('commander', `<div class="boss">
+          <div class="boss__pic hud" data-reveal="left">${NG.portrait(c.look, b.color, b.id)}</div>
+          <div data-reveal><h3>${c.name}</h3><span class="boss__rank">${c.rank}</span>${c.bio.map((p) => `<p>${p}</p>`).join('')}</div>
+        </div>`)}
+
+        ${section('structure', `<ul class="units">${b.structure.map((u, i) => `<li data-reveal style="--i:${i % 2}">${NG.emblem(b.id)}<span>${u}</span></li>`).join('')}</ul>`)}
+
+        ${section('vacancies', `<ul class="vac-grid vac-grid--two">${jobs.map(NG.vacancyCard).join('')}</ul>`)}
+
+        ${section('news', `<ul class="news">${b.news
+          .map(([t, d, text], i) => `<li data-reveal style="--i:${i}"><div class="news__pic">${NG.scene(b.scene, b.color, b.id + 'n' + i)}</div><time>${d}</time><h3>${t}</h3><p>${text}</p></li>`)
+          .join('')}</ul>`)}
+      </div>
+
+      <nav class="toc panel" aria-label="Разделы страницы">
+        <strong>Разделы</strong>
+        <ol>${SECTIONS.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol>
+      </nav>
+    </div>
+
+    <nav class="bat-next" aria-label="Другие батальоны">
+      <a href="battalion.html?id=${prev.id}" style="--accent:${prev.color}"><span class="bat-next__emb">${NG.emblem(prev.id)}</span><span><small>Предыдущий</small>${prev.name}</span></a>
+      <a href="battalion.html?id=${next.id}" style="--accent:${next.color}"><span><small>Следующий</small>${next.name}</span><span class="bat-next__emb">${NG.emblem(next.id)}</span></a>
+    </nav>`;
+
+  // Активный пункт меню «Разделы»
+  const toc = main.querySelector('.toc');
+  const links = [...toc.querySelectorAll('a')];
+  const secs = SECTIONS.map(([id]) => document.getElementById(id));
+  let current = -1;
+  function mark() {
+    let i = 0;
+    secs.forEach((s, n) => {
+      if (s.getBoundingClientRect().top < innerHeight * 0.4) i = n;
+    });
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) i = secs.length - 1;
+    if (i === current) return;
+    current = i;
+    links.forEach((a, n) => (n === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (innerWidth <= 1100) toc.scrollTo({ left: links[i].offsetLeft - 20, behavior: 'smooth' });
+  }
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+})();

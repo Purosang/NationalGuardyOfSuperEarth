@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Батальоны. Национальная гвардия Супер Земли</title>
+  <meta name="description" content="Девять вымышленных батальонов Национальной гвардии Супер Земли.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tektur:wght@400;600&family=Unbounded:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages/battalions.css">
+</head>
+<body data-page="battalions">
+  <main id="main">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li><li aria-current="page">Батальоны</li></ol></nav>
+      <header class="bats-head">
+        <h1 class="page-title" data-reveal>Батальоны</h1>
+        <p class="lead" data-reveal>Девять способов защитить Супер Землю. Все одинаково почётны, кроме того, который выберете вы: он почётнее.</p>
+      </header>
+    </div>
+    <ul class="bat-grid"></ul>
+    <section class="bats-end wrap" data-reveal>
+      <h2>Не можете решить?</h2>
+      <p>Ответьте на четыре вопроса, и комиссия найдёт ваш батальон. Комиссия ошиблась всего однажды, и тот боец теперь маршал.</p>
+      <a class="btn" href="enlist.html">Пройти анкету</a>
+    </section>
+  </main>
+  <footer class="footer"><p>Фан-проект, не связан с Arrowhead Game Studios и Sony</p></footer>
+
+  <script src="js/data/battalions.js"></script>
+  <script src="js/emblems.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/layout.js"></script>
+  <script>NG.battalionGrid(document.querySelector('.bat-grid'));</script>
+  <script src="js/reveal.js"></script>
+</body>
+</html>

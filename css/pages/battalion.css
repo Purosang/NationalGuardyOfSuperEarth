@@ -1,0 +1,116 @@
+/* Шапка батальона */
+.bat-hero { position: relative; isolation: isolate; overflow: hidden; padding-bottom: clamp(56px, 7vw, 96px); }
+.bat-hero__bg { position: absolute; inset: -60px 0; z-index: -3; opacity: .75; }
+.bat-hero__bg .scene { width: 100%; height: 100%; max-width: none; }
+.bat-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(6 6 7 / .88), rgb(6 6 7 / .35) 60%, rgb(6 6 7 / .6)), linear-gradient(transparent 45%, var(--bg)); }
+.bat-hero__ghost { position: absolute; z-index: -2; top: 50%; right: 16%; width: min(62vw, 860px); translate: 0 -46%; rotate: -8deg; color: #000; --emb-bg: transparent; opacity: .38; }
+.bat-hero__in { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 40px 60px; align-items: end; padding-top: clamp(64px, 9vw, 130px); }
+.bat-hero__main > * { animation: up .9s var(--ease) both; }
+.bat-hero__main > :nth-child(2) { animation-delay: .1s; }
+.bat-hero__main > :nth-child(3) { animation-delay: .2s; }
+@keyframes up { from { opacity: 0; transform: translateY(34px); } }
+.bat-hero__emb { width: clamp(84px, 10vw, 132px); margin-bottom: 40px; color: var(--accent); }
+.bat-hero h1 { font-size: clamp(1.75rem, 5.4vw, 4.5rem); font-weight: 900; line-height: 1.02; color: var(--accent); }
+.bat-hero p { margin-top: 20px; max-width: 46ch; color: #c9cacc; }
+
+.bat-card { margin: 0; background: rgb(12 13 14 / .9); }
+.bat-card > div { padding: 18px 22px; }
+.bat-card > div + div { border-top: 1px solid var(--line); }
+.bat-card dt { color: var(--muted); font-size: .9375rem; }
+.bat-card dd { margin: 4px 0 0; line-height: 1.45; }
+.bat-card__row { display: flex; align-items: baseline; justify-content: space-between; }
+.bat-card__num, .bat-card__name { font-family: var(--display); font-weight: 800; color: var(--accent); text-transform: uppercase; }
+.bat-card__num { font-size: 1.375rem; }
+.bat-card__tree { position: relative; display: grid; gap: 14px; margin-top: 12px; }
+.bat-card__tree::before { content: ""; position: absolute; left: 3px; top: 20px; bottom: 20px; width: 1px; background: var(--line-strong); }
+.bat-card__tree li { display: flex; align-items: center; gap: 14px; color: var(--accent); }
+.bat-card__tree li::before { content: ""; flex: none; width: 7px; height: 7px; rotate: 45deg; background: currentColor; position: relative; }
+.bat-card__tree .emb { width: 24px; flex: none; }
+.bat-card__tree span { color: var(--text); }
+
+/* Колонки и липкое меню */
+.bat-body { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: clamp(40px, 6vw, 96px); }
+.bat-sec { padding-top: clamp(64px, 8vw, 112px); scroll-margin-top: 0; }
+.bat-sec:first-child { padding-top: clamp(40px, 5vw, 64px); }
+.bat-sec > p { max-width: 66ch; }
+.bat-sec > p.bat-first { font-size: clamp(1.1875rem, 1.9vw, 1.5rem); line-height: 1.5; }
+.toc { position: sticky; top: 96px; align-self: start; margin-top: clamp(40px, 5vw, 64px); padding: 22px; }
+.toc strong { display: block; padding-bottom: 16px; border-bottom: 1px solid var(--line); font: 800 .9375rem/1.3 var(--display); text-transform: uppercase; }
+.toc ol { position: relative; margin-top: 12px; }
+.toc ol::before { content: ""; position: absolute; left: 3px; top: 20px; bottom: 20px; width: 1px; background: var(--line); }
+.toc a { position: relative; display: block; padding: 8px 0 8px 22px; line-height: 1.4; color: var(--muted); transition: color .25s; }
+.toc a::before { content: ""; position: absolute; left: 0; top: 50%; width: 7px; height: 7px; translate: 0 -50%; background: var(--line-strong); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); transition: height .3s var(--ease), background .3s; }
+.toc a:hover, .toc a[aria-current] { color: var(--text); }
+.toc a[aria-current]::before { height: 24px; background: var(--accent); clip-path: polygon(0 25%, 100% 0, 100% 75%, 0 100%); }
+
+/* Символика */
+.symbols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.symbols li { color: var(--muted); }
+.symbol { --corner: var(--accent); display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 12px; color: var(--accent); }
+.symbol .emb { width: 46%; transition: scale .5s var(--ease); }
+.symbols li:last-child .emb { width: 66%; }
+.symbol:hover .emb { scale: 1.08; }
+
+/* История */
+.history { position: relative; }
+.history::before { content: ""; position: absolute; left: 3px; top: 6px; bottom: 0; width: 1px; background: var(--line-strong); }
+.history li { position: relative; display: grid; grid-template-columns: 5fr 7fr; gap: 12px 40px; padding: 0 0 52px 34px; }
+.history li:last-child { padding-bottom: 0; }
+.history li::before { content: ""; position: absolute; left: 0; top: 0; width: 7px; height: 30px; background: var(--accent); clip-path: polygon(0 20%, 100% 0, 100% 80%, 0 100%); }
+.history h3 { font-size: 1.0625rem; line-height: 1.3; color: var(--accent); }
+.history span { display: block; margin-top: 6px; color: var(--muted); font-size: .9375rem; }
+
+/* Командир */
+.boss { display: grid; grid-template-columns: 5fr 7fr; gap: 40px; align-items: start; }
+.boss__pic { --corner: var(--accent); --corner-size: 18px; }
+.boss__pic .portrait { width: 100%; height: auto; }
+.boss h3 { font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--accent); }
+.boss__rank { display: block; margin: 8px 0 24px; color: var(--muted); }
+
+/* Структура */
+.units { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; }
+.units li { position: relative; display: flex; align-items: center; gap: 18px; padding: 14px 0 14px 34px; line-height: 1.4; border-left: 1px solid var(--line-strong); }
+.units li::before { content: ""; position: absolute; left: 0; top: 50%; width: 18px; height: 1px; background: var(--line-strong); }
+.units li::after { content: ""; position: absolute; left: 17px; top: 50%; width: 7px; height: 7px; translate: 0 -50%; rotate: 45deg; background: var(--accent); }
+.units .emb { width: 32px; flex: none; color: var(--accent); }
+
+/* Новости */
+.news { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.news__pic { aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 18px; border: 1px solid var(--line); }
+.news__pic .scene { width: 100%; height: 100%; max-width: none; transition: scale 1s var(--ease); }
+.news li:hover .scene { scale: 1.06; }
+.news time { color: var(--muted); font-size: .9375rem; }
+.news h3 { margin: 8px 0 10px; font: 600 1.1875rem/1.35 var(--body); text-transform: none; }
+.news p { color: #b9bbc0; line-height: 1.5; }
+
+/* Соседние батальоны */
+.bat-next { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: var(--section); margin-bottom: calc(-1 * var(--section)); background: var(--line); border-top: 1px solid var(--line); }
+.bat-next a { --emb-bg: #000; display: flex; align-items: center; gap: 24px; padding: 34px var(--gap); background: #000; font: 800 clamp(.9375rem, 2vw, 1.5rem)/1.2 var(--display); text-transform: uppercase; transition: background .35s, --emb-bg .35s, color .35s; }
+.bat-next a:last-child { justify-content: flex-end; text-align: right; }
+.bat-next small { display: block; margin-bottom: 6px; font: 400 .9375rem/1.3 var(--body); text-transform: none; opacity: .7; }
+.bat-next__emb { width: 52px; flex: none; color: var(--accent); transition: color .35s; }
+.bat-next a:hover { background: var(--accent); --emb-bg: var(--accent); color: var(--ink); }
+.bat-next a:hover .bat-next__emb { color: var(--ink); }
+
+@media (max-width: 1100px) {
+  .bat-body { display: flex; flex-direction: column; gap: 0; }
+  .toc { order: -1; top: 0; z-index: 20; align-self: stretch; margin: 0 calc(-1 * var(--gap)); padding: 0 var(--gap); overflow-x: auto; scrollbar-width: none; border-width: 1px 0; background: rgb(10 10 11 / .96); }
+  .toc strong, .toc ol::before { display: none; }
+  .toc ol { display: flex; gap: 26px; margin: 0; }
+  .toc a { padding: 14px 0; white-space: nowrap; }
+  .toc a::before, .toc a[aria-current]::before { top: auto; bottom: -1px; translate: none; width: 100%; height: 3px; clip-path: none; background: transparent; }
+  .toc a[aria-current]::before { background: var(--accent); }
+  .bat-sec { scroll-margin-top: 10px; }
+}
+@media (max-width: 1000px) { .bat-hero__in { grid-template-columns: 1fr; } .bat-card { max-width: 480px; } }
+@media (max-width: 860px) {
+  .toc { top: var(--bar); }
+  .bat-sec { scroll-margin-top: 60px; }
+  .bat-hero__ghost { right: -30%; width: 130vw; }
+  .symbols { grid-template-columns: repeat(2, 1fr); }
+  .history li, .boss, .units, .news { grid-template-columns: 1fr; }
+  .history li { padding-bottom: 40px; }
+  .news { gap: 40px; }
+  .bat-next a { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 20px; }
+  .bat-next a:last-child { flex-direction: column-reverse; align-items: flex-end; justify-content: flex-end; }
+}
