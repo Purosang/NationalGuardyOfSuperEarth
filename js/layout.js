@@ -5,6 +5,7 @@
 
   const LINKS = [
     ['index.html', 'Главная', 'home'],
+    ['general.html', 'Командующий', 'general'],
     ['battalions.html', 'Батальоны', 'battalions'],
     ['vacancies.html', 'Вакансии', 'vacancies'],
     ['enlist.html', 'Вступить', 'enlist'],

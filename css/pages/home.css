@@ -52,6 +52,7 @@ main { position: relative; isolation: isolate; overflow-x: clip; }
 .general__card h3 { position: relative; z-index: 2; margin-top: -84px; font-size: clamp(1.375rem, 2.6vw, 2.25rem); font-weight: 900; line-height: 1.05; color: var(--title); }
 .general__card p { position: relative; z-index: 2; margin-top: 14px; font: 700 .9375rem/1.4 var(--display); text-transform: uppercase; }
 .general__text { padding-top: clamp(0px, 6vw, 80px); }
+.general__links { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 44px; }
 .general blockquote { margin: 44px 0 0; max-width: 26em; font: 700 clamp(1.0625rem, 1.7vw, 1.375rem)/1.45 var(--display); color: var(--tint); text-wrap: balance; }
 
 /* Батальоны */

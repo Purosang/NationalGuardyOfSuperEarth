@@ -5,8 +5,8 @@ import json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {'home': 'index', 'battalions': 'battalions', 'vacancies': 'vacancies',
-         'enlist': 'enlist', 'battalion': 'battalion', 'vacancy': 'vacancy'}
-ONCE = ['data/battalions', 'data/history', 'data/vacancies', 'emblems', 'art', 'components', 'layout', 'anthem']
+         'enlist': 'enlist', 'battalion': 'battalion', 'general': 'general', 'vacancy': 'vacancy'}
+ONCE = ['data/battalions', 'data/history', 'data/vacancies', 'data/general', 'emblems', 'art', 'components', 'layout', 'anthem']
 read = lambda p: (ROOT / p).read_text(encoding='utf-8')
 
 
@@ -19,7 +19,8 @@ def links(s):
     s = re.sub(r'(battalion|vacancy)\.html\?id=(\$\{[^}]+\})#news', r'#\1-\2-news', s)
     s = re.sub(r'(battalion|vacancy)\.html\?id=(\$\{[^}]+\})', r'#\1-\2', s)
     s = s.replace('index.html', '#home')
-    s = re.sub(r'\b(battalions|vacancies|enlist)\.html', r'#\1', s)
+    s = s.replace('general.html#medals', '#general-medals')
+    s = re.sub(r'\b(battalions|vacancies|enlist|general)\.html', r'#\1', s)
     assert not re.search(r'\w\.html\b', s), re.search(r'.*\w\.html\b.*', s)[0]
     return s
 
@@ -40,7 +41,7 @@ def script(name):
 
 
 styles = ''.join(f'<style>\n{read(f"css/{n}.css")}</style>\n' for n in ('base', 'layout', 'components'))
-styles += ''.join(f'<style data-for="{p}" media="{"all" if p == "home" else "not all"}">\n{read(f"css/pages/{p}.css")}</style>\n' for p in PAGES)
+styles += ''.join(f'<style data-for="{p + " general" if p == "battalion" else p}" media="{"all" if p == "home" else "not all"}">\n{read(f"css/pages/{p}.css")}</style>\n' for p in PAGES)
 styles += '<style>body[data-page="enlist"] .fab-join { display: none; } main:focus { outline: none; }</style>\n'
 
 views, titles, order = '', {}, {}
@@ -68,8 +69,9 @@ ROUTER = r'''
   function parse() {
     const m = location.hash.slice(1).match(/^(battalion|vacancy)-([a-z]+)(-news)?$/);
     if (m) return { page: m[1], id: m[2], news: !!m[3] };
+    if (location.hash === '#general-medals') return { page: 'general' };
     const page = location.hash.slice(1);
-    return { page: ['battalions', 'vacancies', 'enlist'].includes(page) ? page : 'home' };
+    return { page: ['battalions', 'vacancies', 'enlist', 'general'].includes(page) ? page : 'home' };
   }
 
   function show() {
@@ -78,7 +80,7 @@ ROUTER = r'''
     life = new AbortController();
     const { signal } = life;
 
-    document.querySelectorAll('style[data-for]').forEach((s) => (s.media = s.dataset.for === page ? 'all' : 'not all'));
+    document.querySelectorAll('style[data-for]').forEach((s) => (s.media = s.dataset.for.split(' ').includes(page) ? 'all' : 'not all'));
     document.body.dataset.page = page;
     document.body.style.removeProperty('--accent');
     document.documentElement.classList.remove('flies');
