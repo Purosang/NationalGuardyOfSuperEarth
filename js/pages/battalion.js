@@ -19,7 +19,7 @@
   const c = b.commander;
 
   const SECTIONS = [
-    ['about', 'О батальоне'],
+    ['about', b.brigade ? 'О бригаде' : 'О батальоне'],
     ['symbols', 'Символика'],
     ['history', 'Боевой путь'],
     ['honors', 'Награды и память'],
@@ -92,7 +92,9 @@
 
         ${section('commander', `<div class="boss">
           <div class="boss__pic hud" data-reveal="left">${NG.portrait(c.look, b.color, b.id)}</div>
-          <div data-reveal><h3>${c.name}</h3><span class="boss__rank">${c.rank}</span>${c.bio.map((p) => `<p>${p}</p>`).join('')}</div>
+          <div data-reveal><h3>${c.name}</h3><span class="boss__rank">${c.rank}</span>${c.bio.map((p) => `<p>${p}</p>`).join('')}${
+            NG.leaders[b.id] ? `<div class="boss__links"><a class="btn" href="general.html?id=${b.id}">Путь командира</a><a class="btn btn--ghost" href="general.html?id=${b.id}#medals">Награды</a></div>` : ''
+          }</div>
         </div>`)}
 
         ${section('structure', `<ul class="units">${b.structure.map((u, i) => `<li data-reveal style="--i:${i % 2}">${NG.emblem(b.id)}<span>${u}</span></li>`).join('')}</ul>`)}

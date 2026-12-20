@@ -108,6 +108,17 @@
       };
       return mast(120, 0.75) + mast(540, 0.85) + mast(330, 1.25);
     },
+    // Резиденция с куполом, прожекторы и флаги
+    residence: (c) => {
+      let s = '';
+      for (const [x, a] of [[110, -26], [236, -9], [404, 9], [530, 26]]) s += `<path transform="rotate(${a} ${x} 300)" d="M${x} 300L${x - 30} -60H${x + 30}Z" fill="${c}" opacity=".16"/>`;
+      s += '<path d="M262 142Q266 84 320 80Q374 84 378 142ZM314 56H326V84H314ZM246 142H394V158H246ZM214 158L320 118L426 158V172H214ZM120 188H520V204H120ZM204 172H436V290H204ZM128 204H512V300H128ZM96 290H544V306H96ZM76 304H564V322H76Z" fill="#060607"/>';
+      s += '<path d="M318 26H322V58H318Z" fill="#060607"/><path d="M322 27Q336 21 348 28T366 27V44Q356 50 346 44T322 44Z" fill="' + c + '"/>';
+      for (let x = 228; x < 420; x += 32) s += `<path d="M${x} 184H${x + 14}V284H${x}Z" fill="${c}" opacity=".5"/>`;
+      for (const x of [142, 166, 190, 440, 464, 488]) s += `<path d="M${x} 222h10v24h-10ZM${x} 258h10v20h-10Z" fill="${c}" opacity=".75"/>`;
+      for (const x of [48, 592]) s += `<path d="M${x - 2} 150H${x + 2}V322H${x - 2}Z" fill="#060607"/><path d="M${x + 2} 152Q${x + 14} 146 ${x + 24} 153T${x + 42} 152V176Q${x + 32} 183 ${x + 22} 176T${x + 2} 176Z" fill="${c}" opacity=".8"/>`;
+      return s;
+    },
     bridge: (c) => {
       let s = `<path d="M-10 238H650V254H-10Z" fill="#060607"/>`;
       for (const x of [170, 470]) s += `<path d="M${x - 11} 70H${x + 11}V340H${x - 11}ZM${x - 18} 62H${x + 18}V74H${x - 18}Z" fill="#060607"/><circle cx="${x}" cy="54" r="5" fill="${c}"/>`;
@@ -158,7 +169,7 @@
       );
     },
   });
-  const NO_PLANET = { night: 1, archive: 1, orbit: 1, bridge: 1 };
+  const NO_PLANET = { residence: 1, night: 1, archive: 1, orbit: 1, bridge: 1 };
   const NO_GROUND = { archive: 1, orbit: 1 };
 
   NG.scene = function (kind, color, seed) {
@@ -189,6 +200,16 @@
       `<path d="M184 284H216" stroke="#050506" stroke-width="4"/>` +
       `<path d="M112 152Q200 84 288 152L262 192H138Z" fill="#22252a"/><path d="M112 152Q156 116 190 114L176 192H138Z" fill="#34383e"/>` +
       `<path d="M138 190H262V208H138Z" fill="${c}"/><path d="M130 208H270L262 222Q200 244 138 222Z" fill="#050506"/><path d="M188 136H212V156L200 168L188 156Z" fill="${c}"/>`,
+    // Парадный кивер с султаном
+    shako: (c) =>
+      FACE +
+      `<path d="M166 212H234V222H166Z" fill="#050506"/><path d="M172 215H189V220H172ZM211 215H228V220H211Z" fill="${c}"/><path d="M186 284H214" stroke="#050506" stroke-width="4"/>` +
+      `<path d="M188 96Q170 46 198 14Q232 44 212 96Z" fill="${c}"/><path d="M200 96Q214 52 198 14Q232 44 212 96Z" fill="#000" opacity=".28"/>` +
+      '<path d="M138 98Q200 78 262 98L252 190H148Z" fill="#22252a"/><path d="M138 98Q164 89 190 88L182 190H148Z" fill="#363a41"/>' +
+      `<path d="M138 98Q200 78 262 98L261 110Q200 90 139 110ZM148 180H252V194H148Z" fill="${c}"/>` +
+      '<path d="M200 114L207 133H227L211 145L217 164L200 152L183 164L189 145L173 133H193Z" fill="#dfe8df"/>' +
+      '<path d="M140 194H260L254 206Q200 222 146 206Z" fill="#050506"/><path d="M154 204Q158 296 200 324Q242 296 246 204" stroke="#8d9299" stroke-width="5" fill="none"/>' +
+      `<path d="M148 330L200 356L252 330V352L200 380L148 352Z" fill="${c}"/>`,
     helmet: (c) =>
       `<path d="M140 250V176Q146 112 200 108Q254 112 260 176V250L238 306L200 326L162 306Z" fill="#1d2024"/><path d="M140 250V176Q146 112 200 108L182 320L162 306Z" fill="#33373d"/>` +
       `<path d="M150 196H250V226L234 240H166L150 226Z" fill="#050506"/><path d="M160 206H240V218H160Z" fill="${c}"/><path d="M188 108H212V190H188Z" fill="${c}" opacity=".85"/>` +

@@ -16,6 +16,7 @@
         { t: 'Строить с нуля', icon: 'bridge', score: { most: 5 } },
         { t: 'Говорить на всю систему', icon: 'horn', score: { efir: 5 } },
         { t: 'Кормить голодных', icon: 'pot', score: { kasha: 5 } },
+        { t: 'Прикрывать первое лицо', icon: 'shield', score: { prezident: 6 } },
       ],
     },
     {
@@ -111,7 +112,7 @@
         <p class="result__short">${b.short}. Подходящая должность: <a href="vacancy.html?id=${job.id}">${job.title}</a>.</p>
         <div class="result__actions">
           <button class="btn" type="button" data-discord>${NG.icon('chat')}Явиться в Discord</button>
-          <a class="btn btn--ghost" href="battalion.html?id=${b.id}">О батальоне</a>
+          <a class="btn btn--ghost" href="battalion.html?id=${b.id}">${b.brigade ? 'О бригаде' : 'О батальоне'}</a>
         </div>
         <button class="result__again" type="button" data-again>Пройти заново</button>
       </div>`;

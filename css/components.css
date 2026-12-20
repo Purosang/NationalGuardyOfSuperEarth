@@ -115,6 +115,10 @@
   padding: clamp(36px, 4vw, 60px) 24px 0; text-align: center;
   color: var(--text); transition: background .35s, --emb-bg .35s, color .35s;
 }
+.bat-cell--lead { grid-column: 1 / -1; }
+.bat-cell--lead strong { font-size: clamp(1.125rem, 3vw, 2.25rem); }
+.bat-cell--lead .bat-cell__text { max-width: 44ch; }
+.bat-cell--lead .bat-cell__emb { width: 132px; }
 .bat-cell__emb { width: 104px; margin-bottom: 34px; color: var(--accent); transition: color .35s; }
 .bat-cell strong { font: 800 clamp(1.0625rem, 1.7vw, 1.4375rem)/1.2 var(--display); text-transform: uppercase; }
 .bat-cell__text { max-width: 30ch; margin: 14px 0 36px; font-size: 1rem; line-height: 1.45; color: var(--muted); }
@@ -131,10 +135,12 @@
 @media (max-width: 860px) {
   .bat-grid { grid-template-columns: repeat(2, 1fr); }
   .bat-cell a { min-height: 330px; padding: 32px 10px 0; }
+  .bat-cell--lead strong { font-size: 1.125rem; }
+  .bat-cell--lead .bat-cell__emb { width: 96px; }
   .bat-cell__emb { width: 76px; margin-bottom: 24px; }
   .bat-cell strong { font-size: .875rem; }
   .bat-cell__text { margin-bottom: 26px; font-size: .9375rem; }
-  .bat-cell:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .bat-cell:last-child:nth-child(even) { grid-column: 1 / -1; }
 }
 
 /* Карточки вакансий */

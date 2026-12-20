@@ -91,6 +91,30 @@
 :is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-ember { animation: fx-ember 3.4s infinite; }
 :is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-snow { animation: fx-snow 7s linear infinite; }
 :is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-nail path { animation: fx-nail .5s calc(.3s + var(--n) * .28s) linear both; }
+.fx-step { opacity: .3; }
+.fx-boot { transform-origin: 80px 146px; }
+.fx-hole, .fx-watch { transform-origin: 100px 100px; }
+.fx-lamp { transform-origin: 100px 20px; }
+.fx-flame { transform-origin: 100px 118px; }
+.fx-sign path { stroke-dasharray: 100; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-step { animation: fx-step 2.4s calc(var(--n) * .4s) infinite both; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-boot { animation: fx-boot 1.1s ease-in infinite; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-hole { animation: fx-turn 7s linear infinite; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-ship { animation: fx-ship 2.4s calc(var(--n) * .7s) ease-in infinite both; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-gate-l { --to: -42px; animation: fx-gate 4.5s var(--ease) infinite; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-gate-r { --to: 42px; animation: fx-gate 4.5s var(--ease) infinite; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-lamp { animation: fx-lamp 2.2s ease-in-out infinite alternate; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-sign path { animation: fx-nail 1.8s .2s linear both; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-pen { animation: fx-pen 1.8s .2s linear both; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-watch { animation: fx-watch 8s var(--ease) infinite; }
+:is(.hang:hover, .hang:focus-visible, .stand__spin) .fx-flame { animation: fx-fire .6s ease-in-out infinite alternate; }
+@keyframes fx-step { 0%, 60%, 100% { opacity: .3; } 15%, 40% { opacity: 1; } }
+@keyframes fx-boot { 0%, 30%, 100% { transform: none; } 70% { transform: rotate(-17deg); } }
+@keyframes fx-ship { from { transform: translateY(26px) scale(.4); opacity: 0; } 30% { opacity: 1; } to { transform: translateY(-22px); opacity: 0; } }
+@keyframes fx-gate { 0%, 12%, 100% { transform: none; } 45%, 75% { transform: translateX(var(--to)); } }
+@keyframes fx-lamp { from { transform: rotate(-13deg); } to { transform: rotate(13deg); } }
+@keyframes fx-pen { 0% { transform: translate(-82px, 4px); } 20% { transform: translate(-68px, -12px); } 35% { transform: translate(-60px, 2px); } 50% { transform: translate(-48px, -8px); } 70% { transform: translate(-32px, 0); } 85% { transform: translate(-16px, -10px); } 100% { transform: none; } }
+@keyframes fx-watch { 0%, 12% { transform: none; } 25%, 37% { transform: rotate(90deg); } 50%, 62% { transform: rotate(180deg); } 75%, 87% { transform: rotate(270deg); } 100% { transform: rotate(360deg); } }
 @keyframes fx-up { from { transform: translateY(40px); } to { transform: none; } }
 @keyframes fx-flag { from { transform: skewY(-5deg) scaleX(1.04); } to { transform: skewY(6deg) scaleX(.94); } }
 @keyframes fx-eyes { 0%, 14% { opacity: 0; } 18%, 60% { opacity: 1; } 63% { opacity: 0; } 66%, 88% { opacity: 1; } 100% { opacity: 0; } }

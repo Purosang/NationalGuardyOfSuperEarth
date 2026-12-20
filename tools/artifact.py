@@ -17,7 +17,8 @@ def swap(s, old, new):
 
 def links(s):
     s = re.sub(r'(battalion|vacancy)\.html\?id=(\$\{[^}]+\})#news', r'#\1-\2-news', s)
-    s = re.sub(r'(battalion|vacancy)\.html\?id=(\$\{[^}]+\})', r'#\1-\2', s)
+    s = re.sub(r'general\.html\?id=(\$\{[^}]+\})#medals', r'#general-\1-medals', s)
+    s = re.sub(r'(battalion|vacancy|general)\.html\?id=(\$\{[^}]+\})', r'#\1-\2', s)
     s = s.replace('index.html', '#home')
     s = s.replace('general.html#medals', '#general-medals')
     s = re.sub(r'\b(battalions|vacancies|enlist|general)\.html', r'#\1', s)
@@ -67,9 +68,9 @@ ROUTER = r'''
   let life, shown, clicked = false;
 
   function parse() {
-    const m = location.hash.slice(1).match(/^(battalion|vacancy)-([a-z]+)(-news)?$/);
-    if (m) return { page: m[1], id: m[2], news: !!m[3] };
     if (location.hash === '#general-medals') return { page: 'general' };
+    const m = location.hash.slice(1).match(/^(battalion|vacancy|general)-([a-z]+)(-news|-medals)?$/);
+    if (m) return { page: m[1], id: m[2], news: m[3] === '-news' };
     const page = location.hash.slice(1);
     return { page: ['battalions', 'vacancies', 'enlist', 'general'].includes(page) ? page : 'home' };
   }
@@ -152,7 +153,7 @@ out = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titles["home"]}</title>
-<meta name="claude:search" content="Фан-сайт по вселенной Helldivers: вымышленная Национальная гвардия Супер Земли. Пятнадцать батальонов с гербами и историей, вакансии с фильтром и шуточная анкета, которая подбирает батальон. Тёмный военный стиль, рисованная графика, трёхмерный герб следит за курсором.">
+<meta name="claude:search" content="Фан-сайт по вселенной Helldivers: вымышленная Национальная гвардия Супер Земли. Президентская бригада и пятнадцать батальонов с гербами и историей, вакансии с фильтром и шуточная анкета, которая подбирает батальон. Тёмный военный стиль, рисованная графика, трёхмерный герб следит за курсором.">
 <meta name="theme-color" content="#000000">
 {fonts}
 {styles}</head>

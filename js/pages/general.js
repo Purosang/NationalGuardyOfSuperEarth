@@ -1,8 +1,23 @@
-// Страница командующего: путь и вкладка с медалями, которые качаются, крутятся и звенят
+// Страница командующего гвардией, с ?id=... командира подразделения: путь и вкладка с медалями, которые качаются, крутятся и звенят
 (function () {
   const NG = window.NG;
-  const g = NG.general;
   const main = document.getElementById('main');
+  const id = NG.param('id') || 'guard';
+  const g = Object.hasOwn(NG.leaders, id) && NG.leaders[id];
+  if (!g) {
+    NG.notFound(main, 'Такого командира нет', 'general.html', 'Командующий гвардией');
+    return;
+  }
+  const unit = NG.battalion(id);
+  const color = unit ? unit.color : NG.color('tint');
+  if (unit) {
+    document.title = `${g.name}. Национальная гвардия Супер Земли`;
+    main.style.cssText = `--tint:${color};--accent:${color}`;
+    document.querySelectorAll('.menu__list [aria-current]').forEach((a) => a.removeAttribute('aria-current'));
+  }
+  const crumbs = unit
+    ? `<li><a href="battalions.html">Батальоны</a></li><li><a href="battalion.html?id=${id}">${unit.name}</a></li><li aria-current="page">Командир</li>`
+    : '<li aria-current="page">Командующий</li>';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const glide = calm ? 'auto' : 'smooth';
@@ -16,31 +31,31 @@
 
   main.innerHTML = `
     <header class="gen-hero">
-      <div class="gen-hero__bg" data-parallax="y" data-speed="-90">${NG.scene('convoy', NG.color('tint'), 'general')}</div>
+      <div class="gen-hero__bg" data-parallax="y" data-speed="-90">${NG.scene(unit ? unit.scene : 'convoy', color, 'general')}</div>
       <div class="wrap">
-        <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li><li aria-current="page">Командующий</li></ol></nav>
+        <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li>${crumbs}</ol></nav>
         <div class="gen-hero__in">
           <div class="gen-hero__text">
-            <h1>Гордей «Гимн» Непоколебимов</h1>
+            <h1>${g.name}</h1>
             <p>${g.rank}</p>
             <div class="bars-row" role="group" aria-label="Орденские планки">${g.medals
               .map((m, i) => `<button type="button" data-bar="${i}" aria-label="${m.name}" title="${m.name}">${NG.ribbonBar(m.ribbon)}</button>`)
               .join('')}</div>
           </div>
-          <div class="gen-hero__pic hud">${NG.portrait('cap', NG.color('tint'), 'guard')}</div>
+          <div class="gen-hero__pic hud">${NG.portrait(g.look, color, id)}</div>
         </div>
       </div>
     </header>
 
     <div class="wrap gen-body">
-      <div class="tabs" role="tablist" aria-label="Разделы о командующем">
+      <div class="tabs" role="tablist" aria-label="Разделы о командире">
         <button type="button" role="tab" id="tab-path" aria-controls="path">Путь</button>
         <button type="button" role="tab" id="tab-medals" aria-controls="honours">Почести <b>${g.medals.length}</b></button>
       </div>
 
       <section id="path" role="tabpanel" aria-labelledby="tab-path">
         ${g.path.map(chapter).join('')}
-        <p class="history__note">Войны, планеты и исход сражений взяты из вселенной Helldivers. Генерал и его история вымышлены.</p>
+        <p class="history__note">Войны, планеты и исход сражений взяты из вселенной Helldivers. ${g.note}</p>
       </section>
 
       <section id="honours" role="tabpanel" aria-labelledby="tab-medals" hidden>
@@ -48,7 +63,7 @@
         <div class="cabinet">
           <div class="board hud panel" role="group" aria-label="Медали">
             ${g.medals.map(hang).join('')}
-            <button class="hang hang--empty" type="button" data-empty><span class="hang__swing">${NG.ribbon(['#1c1e22', '#2a2d32', '#1c1e22'])}<svg class="md" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#5a5e66" stroke-width="3" stroke-dasharray="10 12"/></svg></span><span class="hang__name">За Победу</span></button>
+            <button class="hang hang--empty" type="button" data-empty><span class="hang__swing">${NG.ribbon(['#1c1e22', '#2a2d32', '#1c1e22'])}<svg class="md" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="80" fill="none" stroke="#5a5e66" stroke-width="3" stroke-dasharray="10 12"/></svg></span><span class="hang__name">${g.empty[0]}</span></button>
           </div>
           <div class="stand hud panel">
             <div class="stand__view" tabindex="0" role="img" aria-describedby="stand-tip">
@@ -236,7 +251,7 @@
     if (!el) return;
     if (!calm) hangs.find((h) => h.el === el).v += 110;
     if ('empty' in el.dataset) {
-      NG.toast('Место занято. Генерал держит его для медали «За Победу» и пока не примеряет.');
+      NG.toast(g.empty[1]);
       return ask();
     }
     pick(+el.dataset.i, true);
@@ -289,7 +304,7 @@
     }
     if (turned > 3600 && !warned) {
       warned = true;
-      NG.toast('Десять оборотов. Генерал просит вернуть медаль, пока не улетела.');
+      NG.toast('Десять оборотов. Штаб просит вернуть медаль, пока не улетела.');
     }
     const want = -look.y * 26;
     nod += (want - nod) * (1 - Math.exp(-dt * 8));

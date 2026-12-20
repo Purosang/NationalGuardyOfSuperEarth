@@ -1,4 +1,4 @@
-// Медали командующего. Рисунок собирается в коде, все формы придуманы для этого проекта.
+// Медали командиров. Рисунок собирается в коде, все формы придуманы для этого проекта.
 (function () {
   const NG = window.NG;
   // Светлый, основной, тёмный тон и торец
@@ -29,6 +29,13 @@
     prosperity: star(11, 95, 66),
     kiberstan: gear(12, 93, 79),
     marfark: star(6, 96, 58),
+    shagi: 'M100 8L176 34V106Q172 160 100 192Q28 160 24 106V34Z',
+    sapog: poly(72, (i) => pt(88 + 5 * Math.cos((i * Math.PI) / 3), i * 5)),
+    angels: poly(10, (i) => pt(93, i * 36)),
+    vorota: 'M28 186V88Q32 12 100 12Q168 12 172 88V186Z',
+    fonar: poly(8, (i) => pt(96, i * 45 + 22.5)),
+    podpis: 'M32 20H168L184 36V164L168 180H32L16 164V36Z',
+    karaul: star(16, 96, 80),
     raport: poly(40, (i) => pt(86 + [0, 2, -1.5, 1][i % 4], i * 9)),
   };
 
@@ -79,6 +86,56 @@
       '<path d="M50 150V112L62 104L70 112V96L80 86L90 96V118L100 72L110 118V100L120 92L130 100V114L140 108L150 118V150Z" fill="#6fb4dc" opacity=".6"/><path d="M50 150V128L74 118L100 128L126 116L150 130V150Z" class="l"/>' +
       `<g class="fx fx-snow">${[0, -100].map((y) => Array.from({ length: 15 }, (_, i) => `<circle cx="${52 + ((i * 37) % 97)}" cy="${50 + y + ((i * 53) % 100)}" r="${1.2 + (i % 3) * 0.8}" fill="#fff"/>`).join('')).join('')}</g></g><path d="${circle(50)}" class="sl" stroke-width="2"/>`,
 
+    // Трибуна, три шага и караульный
+    shagi: () =>
+      '<path d="M100 20L165 43V105Q161 149 100 179Q39 149 35 105V43Z" class="d"/><path d="M100 27L159 48V104Q155 144 100 172Q45 144 41 104V48Z" fill="#4a1023"/>' +
+      '<path d="M78 46H122V54H78ZM83 57H117L113 82H87Z" class="l"/><path d="M100 59L102.500 66H110L104 70L106 77L100 73L94 77L96 70L90 66H97.500Z" class="d"/>' +
+      [0, 1, 2].map((i) => `<path class="fx fx-step" style="--n:${2 - i}" d="M${80 - i * 5} ${92 + i * 11}H${120 + i * 5}L${122 + i * 5} ${98 + i * 11}H${78 - i * 5}Z" fill="#ff7d9b"/>`).join('') +
+      '<path d="M92 126H108V132H92Z" class="m"/><circle cx="100" cy="136" r="6.500" class="l"/><path d="M86 162L89 145H111L114 162L100 169Z" class="l"/><path d="M116 124H119V162H116Z" class="l"/>',
+
+    // Парадный сапог отбивает шаг
+    sapog: () =>
+      `<path d="${circle(76)}" class="d"/><path d="${circle(70)}" fill="#20362a"/>` +
+      '<path d="M34 128Q52 92 44 62Q66 88 58 128ZM166 128Q148 92 156 62Q134 88 142 128ZM52 130Q70 108 68 84Q84 108 76 130Z" fill="#33553f"/>' +
+      '<g class="fx fx-boot"><path d="M78 46H114V108Q120 118 142 122Q153 125 153 136V140H78Z" class="l"/><path d="M78 46H92V140H78Z" class="m"/><path d="M76 140H155V147H98L96 151H76ZM78 54H114V59H78Z" class="d"/><path d="M96 78L112 74M96 88L113 84M96 98L114 94" class="sd" stroke-width="2.500"/></g>' +
+      '<path d="M40 151H160" class="sl" stroke-width="3"/><path d="M62 160H92M104 160H140" class="sl" stroke-width="2" opacity=".6"/>',
+
+    // Чёрная дыра на месте планеты и уходящие челноки
+    angels: () =>
+      `<path d="${poly(10, (i) => pt(82, i * 36))}" class="d"/><path d="${poly(10, (i) => pt(76, i * 36))}" fill="#0b0813"/>` +
+      '<g class="fx fx-hole"><path d="M100 54A46 46 0 0 1 146 100M100 146A46 46 0 0 1 54 100" fill="none" stroke="#9a7be0" stroke-width="9"/><path d="M68 68A45 45 0 0 1 112 57M132 132A45 45 0 0 1 88 143" fill="none" stroke="#ffb66b" stroke-width="5"/><path d="M100 66A34 34 0 0 1 134 100M100 134A34 34 0 0 1 66 100" fill="none" stroke="#e7dcff" stroke-width="4"/><path d="M150 84L158 80L156 90ZM48 112L40 118L50 122ZM88 44L84 36L94 38Z" fill="#b9a7ea"/></g>' +
+      '<circle cx="100" cy="100" r="25" fill="#000" stroke="#ffb66b" stroke-width="2"/>' +
+      [[148, 58, 45], [160, 82, 62], [130, 42, 28]].map(([x, y, a], i) => `<g transform="translate(${x} ${y}) rotate(${a})"><path class="fx fx-ship" style="--n:${i}" d="M0 -9L6 7L0 3L-6 7Z" fill="#fff"/></g>`).join(''),
+
+    // Створки ворот и свет за ними
+    vorota: () =>
+      '<path d="M42 174V90Q46 26 100 26Q154 26 158 90V174Z" class="d"/><clipPath id="gc"><path d="M50 168V92Q54 34 100 34Q146 34 150 92V168Z"/></clipPath><g clip-path="url(#gc)">' +
+      '<path d="M50 30H150V170H50Z" fill="#ffd98a"/><path d="M50 168L64 110H74V96H84V118H92V84H108V112H118V92H128V120H140L150 168Z" fill="#c9602a"/><path d="M96 168V142H104V168ZM82 168V150H88V168ZM112 168V150H118V168Z" fill="#4a1d0c"/><circle cx="100" cy="138" r="4" fill="#4a1d0c"/><circle cx="85" cy="147" r="3" fill="#4a1d0c"/><circle cx="115" cy="147" r="3" fill="#4a1d0c"/>' +
+      ['l', 'r'].map((k, i) => `<g class="fx fx-gate-${k}"><path d="M${i ? 100 : 50} 30h50v140h-50Z" class="m"/><path d="M${i ? 103 : 53} 30h3v140h-3ZM${i ? 144 : 94} 30h3v140h-3Z" class="l"/><path d="M${i ? 112 : 62} 66h26v36h-26ZM${i ? 112 : 62} 114h26v44h-26Z" class="d"/><circle cx="${i ? 109 : 91}" cy="108" r="4" class="l"/></g>`).join('') +
+      '</g><path d="M38 174H162V180H38Z" class="l"/>',
+
+    // Фонарь в тоннеле
+    fonar: () =>
+      `<path d="${poly(8, (i) => pt(85, i * 45 + 22.5))}" class="d"/><clipPath id="fc"><path d="${poly(8, (i) => pt(79, i * 45 + 22.5))}"/></clipPath><g clip-path="url(#fc)"><path d="M20 20H180V180H20Z" fill="#0d0e11"/>` +
+      '<path d="M30 180V100A70 70 0 0 1 170 100V180M50 180V108A50 50 0 0 1 150 108V180M70 180V116A30 30 0 0 1 130 116V180" fill="none" stroke="#3a3c42" stroke-width="5"/>' +
+      '<g class="fx fx-lamp"><path d="M100 84L34 190H166Z" fill="#fcf000" opacity=".28"/><path d="M98.500 20H101.500V58H98.500Z" class="l"/><path d="M88 58H112L116 66H84ZM84 92H116V98H84Z" class="l"/><path d="M87 66H113V92H87Z" fill="#fff6a0"/><path d="M93 66H95.500V92H93ZM104.500 66H107V92H104.500Z" class="d"/></g>' +
+      [62, 80, 98, 116, 134].map((x, i) => `<circle cx="${x}" cy="${138 + (i % 2) * 5}" r="5.500" class="l"/><path d="M${x - 7} ${180}V${150 + (i % 2) * 5}Q${x} ${142 + (i % 2) * 5} ${x + 7} ${150 + (i % 2) * 5}V180Z" class="l"/>`).join('') +
+      '</g>',
+
+    // Лист с пятнадцатью подписями и шестнадцатая
+    podpis: () =>
+      '<path d="M36 30H164L174 40V160L164 170H36L26 160V40Z" class="d"/><path d="M46 38H154V162H46Z" fill="#f1efe6"/>' +
+      '<path d="' + Array.from({ length: 15 }, (_, i) => `M${55 + (i % 3) * 32} ${54 + Math.floor(i / 3) * 12}q4 -7 8 0t8 0t${8 + (i % 2) * 2} -2`).join('') + '" fill="none" stroke="#7c8790" stroke-width="2"/>' +
+      '<path d="M56 148H144" stroke="#b9b6aa" stroke-width="1.500"/><g class="fx fx-sign"><path d="M60 142Q66 116 74 124Q80 134 68 142Q84 140 88 128Q92 120 94 132Q96 142 104 132Q110 124 112 134Q116 142 124 130Q132 122 142 138" pathLength="100" fill="none" stroke="#d42f5b" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>' +
+      '<g class="fx fx-pen"><path d="M142 138L147 122L170 88L180 95L157 129Z" class="m"/><path d="M142 138L147 122L157 129Z" class="l"/></g>',
+
+    // Четверо караульных вокруг огня
+    karaul: () =>
+      `<path d="${circle(74)}" class="d"/><path d="${circle(68)}" fill="#6d1731"/><path d="${circle(30)}" class="d"/><path d="${circle(27)}" fill="#2a0913"/>` +
+      `<g class="fx fx-watch">${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a} 100 100)"><path d="M94 37H106V43H94Z" class="m"/><circle cx="100" cy="46" r="5.500" class="l"/><path d="M88 67L91 53H109L112 67Z" class="l"/><path d="M114 36H117V67H114Z" class="l"/></g>`).join('')}</g>` +
+      [45, 135, 225, 315].map((a) => `<path transform="rotate(${a} 100 100)" d="M100 40L103 47H110L104.500 51.500L106.500 58L100 54L93.500 58L95.500 51.500L90 47H97Z" class="m"/>`).join('') +
+      '<g class="fx fx-flame"><path d="M100 118Q84 112 88 98Q94 100 94 90Q100 88 100 78Q114 88 111 99Q115 98 114 94Q120 112 100 118Z" fill="#fcf000"/><path d="M100 115Q92 111 96 102Q100 102 101 95Q108 104 106 109Q104 114 100 115Z" fill="#fff"/></g>',
+
     raport: () =>
       `<path d="${circle(76)}" class="sd" stroke-width="3"/><path d="${circle(69)}" class="sl" stroke-width="2"/><path d="${circle(62)}" class="sd" stroke-width="2"/>` +
       '<path d="M52 66Q74 50 98 56M124 142Q142 132 148 114" class="sl" stroke-width="3" opacity=".6"/>' +
@@ -103,7 +160,7 @@
       `<linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset=".72" stop-color="${c[2]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>` +
         `<linearGradient id="${k}s"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="${k}c"><path d="${d}"/></clipPath>` +
         `<path d="${d}" fill="url(#${k})" stroke="${c[0]}" stroke-width="1.5"/>` +
-        face.replace(/id="(pc|mc)"/g, `id="${k}$1"`).replace(/#(pc|mc)\)/g, `#${k}$1)`) +
+        face.replace(/id="(pc|mc|gc|fc)"/g, `id="${k}$1"`).replace(/#(pc|mc|gc|fc)\)/g, `#${k}$1)`) +
         `<g clip-path="url(#${k}c)"><path class="sheen" d="M60 -40H140L90 240H10Z" fill="url(#${k}s)"/></g>`
     );
   };
