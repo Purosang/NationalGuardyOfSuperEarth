@@ -10,7 +10,7 @@
 .bat-hero__main > :nth-child(3) { animation-delay: .2s; }
 @keyframes up { from { opacity: 0; transform: translateY(34px); } }
 .bat-hero__emb { width: clamp(84px, 10vw, 132px); margin-bottom: 40px; color: var(--accent); }
-.bat-hero h1 { font-size: clamp(1.625rem, 4.5vw, 4.25rem); font-weight: 900; line-height: 1.02; color: var(--accent); }
+.bat-hero h1 { font-size: clamp(1.625rem, 4.9vw, 4.25rem); font-weight: 900; line-height: 1.02; color: var(--accent); }
 .bat-hero p { margin-top: 20px; max-width: 46ch; color: #c9cacc; }
 
 .bat-card { margin: 0; background: rgb(12 13 14 / .9); }
@@ -110,6 +110,7 @@
   .bat-sec { scroll-margin-top: 10px; }
 }
 @media (max-width: 1100px) { .bat-hero__in { grid-template-columns: 1fr; } .bat-card { max-width: 480px; } }
+@media (min-width: 1101px) { .bat-hero h1 { font-size: min(4.25rem, 7.2vw - 36px); } }
 @media (max-width: 860px) {
   .toc { top: var(--bar); }
   .toc ol { padding-right: 20px; }
