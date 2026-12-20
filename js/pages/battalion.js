@@ -21,7 +21,8 @@
   const SECTIONS = [
     ['about', 'О батальоне'],
     ['symbols', 'Символика'],
-    ['history', 'История'],
+    ['history', 'Боевой путь'],
+    ['honors', 'Награды и память'],
     ['commander', 'Командир'],
     ['structure', 'Структура'],
     ['vacancies', 'Вакансии'],
@@ -31,6 +32,17 @@
     `<section id="${id}" class="bat-sec"><div class="sec-head" data-reveal><h2>${SECTIONS.find((s) => s[0] === id)[1]}</h2></div>${body}</section>`;
   const symbol = (art, label, i, style) =>
     `<li data-reveal style="--i:${i}"><div class="symbol hud panel" style="${style || ''}">${art}</div>${label}</li>`;
+
+  // Одна эпоха боевого пути. Если батальон тогда ещё не существовал, эпоха пропускается
+  const TONE = { Поражение: 'lost', Потери: 'lost', Отход: 'lost', Победа: 'won', Удержали: 'won' };
+  const era = (key) => {
+    const rows = b.history.filter((h) => h[0] === key);
+    if (!rows.length) return '';
+    const [name, years] = NG.eras[key];
+    return `<h3 class="era" data-reveal>${name}<small>${years}</small></h3><ol class="history">${rows
+      .map(([, date, place, title, end, text]) => `<li data-reveal><div><h4>${title}</h4><span>${date}</span><span>${place}</span><b class="${TONE[end] || ''}">${end}</b></div><p>${text}</p></li>`)
+      .join('')}</ol>`;
+  };
 
   // Две ленты картинок, которые едут навстречу друг другу
   const KINDS = [b.scene, 'night', b.scene, 'drop', b.scene, 'convoy', 'shells'];
@@ -73,9 +85,10 @@
           ${symbol(NG.emblemFlag(b.id), 'Флаг', 2)}
         </ul>`)}
 
-        ${section('history', `<ol class="history">${b.history
-          .map(([t, d, text]) => `<li data-reveal><div><h3>${t}</h3><span>${d}</span></div><p>${text}</p></li>`)
-          .join('')}</ol>`)}
+        ${section('history', `${[1, 0, 2].map(era).join('')}
+          <p class="history__note">Войны, планеты и исход сражений взяты из вселенной Helldivers. Батальоны, люди и их участие вымышлены.</p>`)}
+
+        ${section('honors', `<ul class="honors">${b.honors.map(([t, text], i) => `<li class="hud panel" data-reveal style="--i:${i}">${NG.icon('star')}<h3>${t}</h3><p>${text}</p></li>`).join('')}</ul>`)}
 
         ${section('commander', `<div class="boss">
           <div class="boss__pic hud" data-reveal="left">${NG.portrait(c.look, b.color, b.id)}</div>

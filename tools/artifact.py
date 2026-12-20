@@ -6,7 +6,7 @@ import json, pathlib, re
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PAGES = {'home': 'index', 'battalions': 'battalions', 'vacancies': 'vacancies',
          'enlist': 'enlist', 'battalion': 'battalion', 'vacancy': 'vacancy'}
-ONCE = ['data/battalions', 'data/vacancies', 'emblems', 'art', 'components', 'layout', 'anthem']
+ONCE = ['data/battalions', 'data/history', 'data/vacancies', 'emblems', 'art', 'components', 'layout', 'anthem']
 read = lambda p: (ROOT / p).read_text(encoding='utf-8')
 
 
