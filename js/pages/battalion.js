@@ -82,8 +82,7 @@
         ${section('symbols', `<ul class="symbols">
           ${symbol(NG.emblem(b.id), 'Парадный шеврон', 0)}
           ${symbol(NG.emblem(b.id, '', true), 'Полевой шеврон', 1, `color:${b.field};--emb-bg:#1d1f1e`)}
-          ${symbol(NG.banner(b, 'gonfalon'), 'Хоругвь', 2)}
-          ${symbol(NG.banner(b, 'flag'), 'Флаг', 3)}
+          ${NG.cloth ? symbol(NG.cloth(b, 'gonfalon'), 'Хоругвь', 2) + symbol(NG.cloth(b, 'flag'), 'Флаг', 3) : ''}
         </ul>`)}
 
         ${section('history', `${[1, 0, 2].map(era).join('')}

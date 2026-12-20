@@ -48,16 +48,16 @@
 .symbols li { color: var(--muted); }
 .symbol { --corner: var(--accent); position: relative; display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 12px; color: var(--accent); }
 .symbol .emb { width: 46%; transition: scale .5s var(--ease); }
-.symbol .ban { position: absolute; inset: 9%; width: 82%; height: 82%; }
+.symbol .cloth { position: absolute; inset: 9%; width: 82%; height: 82%; }
 @media (min-width: 1700px) { .symbols { grid-template-columns: repeat(4, 1fr); } }
-.ban__name { fill: currentColor; font-family: var(--display); font-weight: 900; text-anchor: middle; }
-.ban .inv .ban__name { fill: var(--emb-bg); }
-.ban__cloth { transform-box: fill-box; transition: transform .8s var(--ease); }
-.ban--gonfalon .ban__cloth { transform-origin: 50% 0; }
-.ban--flag .ban__cloth { transform-origin: 0 50%; }
-.symbol:hover .ban--gonfalon .ban__cloth { transform: skewX(-4deg) scaleY(.98); }
-.symbol:hover .ban--flag .ban__cloth { transform: skewY(-4deg) scaleX(.97); }
-.symbol:hover .emb:not(.ban) { scale: 1.08; }
+.cloth__name { fill: currentColor; font-family: var(--display); font-weight: 900; text-anchor: middle; }
+.cloth .inv .cloth__name { fill: var(--emb-bg); }
+.cloth__body { transform-box: fill-box; transition: transform .8s var(--ease); }
+.cloth--gonfalon .cloth__body { transform-origin: 50% 0; }
+.cloth--flag .cloth__body { transform-origin: 0 50%; }
+.symbol:hover .cloth--gonfalon .cloth__body { transform: skewX(-4deg) scaleY(.98); }
+.symbol:hover .cloth--flag .cloth__body { transform: skewY(-4deg) scaleX(.97); }
+.symbol:hover .emb:not(.cloth) { scale: 1.08; }
 
 /* История */
 .history { position: relative; }

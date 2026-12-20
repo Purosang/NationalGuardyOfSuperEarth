@@ -82,12 +82,12 @@
     return words.map((s, i) => `<text x="${x}" y="${(y + size * 0.36 + (i - (words.length - 1) / 2) * size * 1.15).toFixed(1)}" font-size="${size.toFixed(1)}">${s}</text>`).join('');
   };
 
-  NG.banner = function (b, kind) {
+  NG.cloth = function (b, kind) {
     const [shape, field, pattern, edge] = SET[b.id][kind];
     const tall = kind === 'gonfalon';
     const [d, w, h, cx, cy, k, label] = tall ? [DROP[shape], 90, 230, 45, 110, 0.74, [45, 25, 68, 9.5]] : FLAG[shape];
     const [cls, style] = FIELD[field];
-    const id = 'ban' + ++uid;
+    const id = 'cl' + ++uid;
     const rim = [
       '',
       `<path class="cs" stroke-width="5" d="${d}"/>`,
@@ -98,10 +98,10 @@
       : `<path d="M-8 -8H-2V${Math.max(h + 26, 176)}H-8Z" fill="#63666c"/><circle cx="-5" cy="-10" r="4.500" fill="#93969c"/>`;
     const box = tall ? [-16, -20, w + 32, h + 24] : [-12, -16, w + 18, Math.max(h + 26, 176) + 18];
     return (
-      `<svg class="emb ban ban--${kind}" viewBox="${box.join(' ')}" aria-hidden="true" focusable="false">${pole}` +
+      `<svg class="emb cloth cloth--${kind}" viewBox="${box.join(' ')}" aria-hidden="true" focusable="false">${pole}` +
       `<clipPath id="${id}"><path d="${d}"/></clipPath><clipPath id="${id}s"><path d="${NG.emblemField}"/></clipPath>` +
-      `<g class="ban__cloth ${cls}" style="${style}"><g clip-path="url(#${id})"><path class="b" d="${d}"/>${PATTERN[pattern](w, h)}${rim}</g>` +
-      `<g transform="translate(${cx - 60 * k} ${cy - 84 * k}) scale(${k})" clip-path="url(#${id}s)">${NG.motif(b.id)}</g><g class="ban__name">${title(b.name, label)}</g></g></svg>`
+      `<g class="cloth__body ${cls}" style="${style}"><g clip-path="url(#${id})"><path class="b" d="${d}"/>${PATTERN[pattern](w, h)}${rim}</g>` +
+      `<g transform="translate(${cx - 60 * k} ${cy - 84 * k}) scale(${k})" clip-path="url(#${id}s)">${NG.motif(b.id)}</g><g class="cloth__name">${title(b.name, label)}</g></g></svg>`
     );
   };
 })();
