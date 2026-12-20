@@ -25,7 +25,7 @@
 .bat-card__tree::before { content: ""; position: absolute; left: 3px; top: 20px; bottom: 20px; width: 1px; background: var(--line-strong); }
 .bat-card__tree li { display: flex; align-items: center; gap: 14px; color: var(--accent); }
 .bat-card__tree li::before { content: ""; flex: none; width: 7px; height: 7px; rotate: 45deg; background: currentColor; position: relative; }
-.bat-card__tree .emb { width: 24px; flex: none; }
+.bat-card__tree :is(.emb, .ico) { width: 24px; flex: none; }
 .bat-card__tree span { color: var(--text); }
 
 /* Колонки и липкое меню */
@@ -44,12 +44,20 @@
 .toc a[aria-current]::before { height: 24px; background: var(--accent); clip-path: polygon(0 25%, 100% 0, 100% 75%, 0 100%); }
 
 /* Символика */
-.symbols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.symbols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 .symbols li { color: var(--muted); }
-.symbol { --corner: var(--accent); display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 12px; color: var(--accent); }
+.symbol { --corner: var(--accent); position: relative; display: grid; place-items: center; aspect-ratio: 1; margin-bottom: 12px; color: var(--accent); }
 .symbol .emb { width: 46%; transition: scale .5s var(--ease); }
-.symbols li:last-child .emb { width: 66%; }
-.symbol:hover .emb { scale: 1.08; }
+.symbol .ban { position: absolute; inset: 9%; width: 82%; height: 82%; }
+@media (min-width: 1700px) { .symbols { grid-template-columns: repeat(4, 1fr); } }
+.ban__name { fill: currentColor; font-family: var(--display); font-weight: 900; text-anchor: middle; }
+.ban .inv .ban__name { fill: var(--emb-bg); }
+.ban__cloth { transform-box: fill-box; transition: transform .8s var(--ease); }
+.ban--gonfalon .ban__cloth { transform-origin: 50% 0; }
+.ban--flag .ban__cloth { transform-origin: 0 50%; }
+.symbol:hover .ban--gonfalon .ban__cloth { transform: skewX(-4deg) scaleY(.98); }
+.symbol:hover .ban--flag .ban__cloth { transform: skewY(-4deg) scaleX(.97); }
+.symbol:hover .emb:not(.ban) { scale: 1.08; }
 
 /* История */
 .history { position: relative; }
@@ -116,10 +124,7 @@
   .toc ol { padding-right: 20px; }
   .bat-sec { scroll-margin-top: 60px; }
   .bat-hero__ghost { right: -30%; width: 130vw; }
-  .symbols { grid-template-columns: repeat(2, 1fr); }
-  .symbols li:last-child { grid-column: 1 / -1; }
-  .symbols li:last-child .symbol { aspect-ratio: 2; }
-  .symbols li:last-child .emb { width: 38%; }
+  .symbols { gap: 10px; }
   .history li, .boss, .units, .honors { grid-template-columns: 1fr; }
   .history li { padding-bottom: 40px; }
   .bat-next a { flex-direction: column; align-items: flex-start; gap: 16px; padding: 26px 20px; }

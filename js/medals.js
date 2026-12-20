@@ -86,10 +86,10 @@
       '<path d="M50 150V112L62 104L70 112V96L80 86L90 96V118L100 72L110 118V100L120 92L130 100V114L140 108L150 118V150Z" fill="#6fb4dc" opacity=".6"/><path d="M50 150V128L74 118L100 128L126 116L150 130V150Z" class="l"/>' +
       `<g class="fx fx-snow">${[0, -100].map((y) => Array.from({ length: 15 }, (_, i) => `<circle cx="${52 + ((i * 37) % 97)}" cy="${50 + y + ((i * 53) % 100)}" r="${1.2 + (i % 3) * 0.8}" fill="#fff"/>`).join('')).join('')}</g></g><path d="${circle(50)}" class="sl" stroke-width="2"/>`,
 
-    // Трибуна, три шага и караульный
+    // Дот, три шага и боец
     shagi: () =>
       '<path d="M100 20L165 43V105Q161 149 100 179Q39 149 35 105V43Z" class="d"/><path d="M100 27L159 48V104Q155 144 100 172Q45 144 41 104V48Z" fill="#4a1023"/>' +
-      '<path d="M78 46H122V54H78ZM83 57H117L113 82H87Z" class="l"/><path d="M100 59L102.500 66H110L104 70L106 77L100 73L94 77L96 70L90 66H97.500Z" class="d"/>' +
+      '<path d="M66 84V62L80 46H120L134 62V84Z" class="l"/><path d="M78 60H122V68H78Z" class="d"/><path d="M97 62H103V66H97Z" fill="#ff7d9b"/><path d="M66 76H134V79H66Z" class="m"/>' +
       [0, 1, 2].map((i) => `<path class="fx fx-step" style="--n:${2 - i}" d="M${80 - i * 5} ${92 + i * 11}H${120 + i * 5}L${122 + i * 5} ${98 + i * 11}H${78 - i * 5}Z" fill="#ff7d9b"/>`).join('') +
       '<path d="M92 126H108V132H92Z" class="m"/><circle cx="100" cy="136" r="6.500" class="l"/><path d="M86 162L89 145H111L114 162L100 169Z" class="l"/><path d="M116 124H119V162H116Z" class="l"/>',
 
@@ -129,7 +129,7 @@
       '<path d="M56 148H144" stroke="#b9b6aa" stroke-width="1.500"/><g class="fx fx-sign"><path d="M60 142Q66 116 74 124Q80 134 68 142Q84 140 88 128Q92 120 94 132Q96 142 104 132Q110 124 112 134Q116 142 124 130Q132 122 142 138" pathLength="100" fill="none" stroke="#d42f5b" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/></g>' +
       '<g class="fx fx-pen"><path d="M142 138L147 122L170 88L180 95L157 129Z" class="m"/><path d="M142 138L147 122L157 129Z" class="l"/></g>',
 
-    // Четверо караульных вокруг огня
+    // Четверо бойцов держат круг у огня
     karaul: () =>
       `<path d="${circle(74)}" class="d"/><path d="${circle(68)}" fill="#6d1731"/><path d="${circle(30)}" class="d"/><path d="${circle(27)}" fill="#2a0913"/>` +
       `<g class="fx fx-watch">${[0, 90, 180, 270].map((a) => `<g transform="rotate(${a} 100 100)"><path d="M94 37H106V43H94Z" class="m"/><circle cx="100" cy="46" r="5.500" class="l"/><path d="M88 67L91 53H109L112 67Z" class="l"/><path d="M114 36H117V67H114Z" class="l"/></g>`).join('')}</g>` +

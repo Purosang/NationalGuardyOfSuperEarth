@@ -181,9 +181,10 @@
   // Гербы с полностью залитым полем
   const SOLID = { dovod: 1, sadovnik: 1, pochta: 1, most: 1, kasha: 1 };
 
-  NG.emblem = function (id, cls) {
+  // turned меняет местами поле и знак: так полевой шеврон отличается от парадного
+  NG.emblem = function (id, cls, turned) {
     const k = 'emb' + ++uid;
-    const solid = SOLID[id];
+    const solid = turned ? !SOLID[id] : SOLID[id];
     return (
       `<svg class="emb${id === 'guard' ? ' emb--guard' : ''} ${cls || ''}" viewBox="0 0 120 169" aria-hidden="true" focusable="false">` +
       `<clipPath id="${k}"><path d="${INN}"/></clipPath>` +
@@ -193,18 +194,9 @@
     );
   };
 
-  NG.emblemFlag = function (id) {
-    const k = 'flag' + ++uid;
-    const solid = SOLID[id];
-    return (
-      '<svg class="emb" viewBox="0 0 170 169" aria-hidden="true" focusable="false">' +
-      `<clipPath id="${k}"><path d="M19 22H153L135.5 64L153 106H19Z"/></clipPath>` +
-      '<path d="M14 4H19V166H14Z" fill="#63666c"/><circle cx="16.5" cy="5" r="4.5" fill="#93969c"/>' +
-      '<path class="c" d="M19 16H162L142 64L162 112H19Z"/>' +
-      (solid ? '' : '<path class="b" d="M19 22H153L135.5 64L153 106H19Z"/>') +
-      `<g clip-path="url(#${k})"><g transform="translate(34 5) scale(.7)"${solid ? ' class="inv"' : ''}>${MOTIFS[id]()}</g></g></svg>`
-    );
-  };
+  // Знак и контур поля отдельно: из них собираются хоругви и флаги
+  NG.motif = (id) => MOTIFS[id]();
+  NG.emblemField = INN;
 
   // Объёмный герб: тёмные слои-силуэты под лицевой стороной
   NG.emblem3d = function (id) {

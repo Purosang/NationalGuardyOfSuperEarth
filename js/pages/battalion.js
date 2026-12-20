@@ -66,7 +66,7 @@
           <dl class="bat-card hud panel">
             <div class="bat-card__row"><dt>Номер части</dt><dd class="bat-card__num">${b.num}</dd></div>
             <div><dt>Командир</dt><dd class="bat-card__name">${c.name}</dd></div>
-            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree"><li style="color:var(--tint)">${NG.emblem('guard')}<span>Национальная гвардия</span></li><li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
+            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree">${b.brigade ? `<li style="color:var(--title)">${NG.icon('star')}<span>Президент Супер Земли</span></li>` : `<li style="color:var(--tint)">${NG.emblem('guard')}<span>Национальная гвардия</span></li>`}<li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
             <div><dt>Девиз</dt><dd>${b.motto}</dd></div>
           </dl>
         </div>
@@ -81,8 +81,9 @@
 
         ${section('symbols', `<ul class="symbols">
           ${symbol(NG.emblem(b.id), 'Парадный шеврон', 0)}
-          ${symbol(NG.emblem(b.id), 'Полевой шеврон', 1, `color:${b.field};--emb-bg:#26272a`)}
-          ${symbol(NG.emblemFlag(b.id), 'Флаг', 2)}
+          ${symbol(NG.emblem(b.id, '', true), 'Полевой шеврон', 1, `color:${b.field};--emb-bg:#1d1f1e`)}
+          ${symbol(NG.banner(b, 'gonfalon'), 'Хоругвь', 2)}
+          ${symbol(NG.banner(b, 'flag'), 'Флаг', 3)}
         </ul>`)}
 
         ${section('history', `${[1, 0, 2].map(era).join('')}

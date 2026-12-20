@@ -200,16 +200,16 @@
       `<path d="M184 284H216" stroke="#050506" stroke-width="4"/>` +
       `<path d="M112 152Q200 84 288 152L262 192H138Z" fill="#22252a"/><path d="M112 152Q156 116 190 114L176 192H138Z" fill="#34383e"/>` +
       `<path d="M138 190H262V208H138Z" fill="${c}"/><path d="M130 208H270L262 222Q200 244 138 222Z" fill="#050506"/><path d="M188 136H212V156L200 168L188 156Z" fill="${c}"/>`,
-    // Парадный кивер с султаном
-    shako: (c) =>
+    // Штурмовой шлем, очки ночного видения подняты
+    assault: (c) =>
       FACE +
-      `<path d="M166 212H234V222H166Z" fill="#050506"/><path d="M172 215H189V220H172ZM211 215H228V220H211Z" fill="${c}"/><path d="M186 284H214" stroke="#050506" stroke-width="4"/>` +
-      `<path d="M188 96Q170 46 198 14Q232 44 212 96Z" fill="${c}"/><path d="M200 96Q214 52 198 14Q232 44 212 96Z" fill="#000" opacity=".28"/>` +
-      '<path d="M138 98Q200 78 262 98L252 190H148Z" fill="#22252a"/><path d="M138 98Q164 89 190 88L182 190H148Z" fill="#363a41"/>' +
-      `<path d="M138 98Q200 78 262 98L261 110Q200 90 139 110ZM148 180H252V194H148Z" fill="${c}"/>` +
-      '<path d="M200 114L207 133H227L211 145L217 164L200 152L183 164L189 145L173 133H193Z" fill="#dfe8df"/>' +
-      '<path d="M140 194H260L254 206Q200 222 146 206Z" fill="#050506"/><path d="M154 204Q158 296 200 324Q242 296 246 204" stroke="#8d9299" stroke-width="5" fill="none"/>' +
-      `<path d="M148 330L200 356L252 330V352L200 380L148 352Z" fill="${c}"/>`,
+      `<path d="M166 214H194V224H166ZM206 214H234V224H206Z" fill="#050506"/><path d="M172 217H189V222H172ZM211 217H228V222H211Z" fill="${c}"/><path d="M188 284H214" stroke="#050506" stroke-width="4"/><path d="M222 238L234 262" stroke="${c}" stroke-width="3" opacity=".6"/>` +
+      '<path d="M138 206V172Q144 106 200 102Q256 106 262 172V206L246 198H154Z" fill="#22262b"/><path d="M138 206V172Q144 106 200 102L184 198H154Z" fill="#383e45"/>' +
+      `<path d="M154 190H246V200H154Z" fill="#050506"/><path d="M142 160H160V176H141ZM240 160H258L259 176H240Z" fill="${c}"/>` +
+      '<path d="M184 112H216V146H184Z" fill="#0d0f11"/><path d="M162 66H194V120H162ZM206 66H238V120H206Z" fill="#14171a"/><path d="M162 66H172V120H162ZM206 66H216V120H206Z" fill="#2b3036"/><path d="M190 92H210V104H190Z" fill="#0d0f11"/>' +
+      `<ellipse cx="178" cy="66" rx="16" ry="6" fill="${c}"/><ellipse cx="222" cy="66" rx="16" ry="6" fill="${c}"/>` +
+      `<path d="M128 198H158V250H128ZM242 198H272V250H242Z" fill="#1a1d21"/><path d="M128 198H136V250H128ZM264 198H272V250H264Z" fill="${c}"/><path d="M144 250Q150 286 180 290" stroke="#3d4147" stroke-width="5" fill="none"/><path d="M178 283H198V296H178Z" fill="#3d4147"/>` +
+      '<path d="M160 250Q166 300 200 326Q234 300 240 250" stroke="#0b0c0e" stroke-width="5" fill="none"/>',
     helmet: (c) =>
       `<path d="M140 250V176Q146 112 200 108Q254 112 260 176V250L238 306L200 326L162 306Z" fill="#1d2024"/><path d="M140 250V176Q146 112 200 108L182 320L162 306Z" fill="#33373d"/>` +
       `<path d="M150 196H250V226L234 240H166L150 226Z" fill="#050506"/><path d="M160 206H240V218H160Z" fill="${c}"/><path d="M188 108H212V190H188Z" fill="${c}" opacity=".85"/>` +
@@ -244,8 +244,9 @@
       `<path d="M248 196L282 168L288 175L254 203Z" fill="${c}"/>`,
     mask: (c) =>
       `<path d="M142 240Q134 112 200 108Q266 112 258 240L240 308L200 328L160 308Z" fill="#141318"/><path d="M142 240Q134 112 200 108L180 318L160 308Z" fill="#262430"/>` +
-      `<path d="M160 214Q178 202 194 218Q178 232 160 214ZM240 214Q222 202 206 218Q222 232 240 214Z" fill="${c}"/>` +
-      '<path d="M90 252H310V300H90Z" fill="#050506"/>',
+      `<path d="M156 206H244V232Q200 244 156 232Z" fill="#3a3542"/><path d="M164 213H192V223H164ZM208 213H236V223H208Z" fill="#08070a"/><path d="M171 216H187V221H171ZM213 216H229V221H213Z" fill="${c}"/>` +
+      `<path d="M142 262Q200 244 258 262L252 320Q200 348 148 320Z" fill="${c}" opacity=".42"/><path d="M146 282Q200 264 254 282M148 302Q200 284 252 302" stroke="#0b0a0f" stroke-width="4" fill="none"/>` +
+      `<path d="M136 168Q200 144 264 168V184Q200 160 136 184Z" fill="#0b0a0f"/><path d="M180 112H220V158H180Z" fill="#1c1a22"/><circle cx="200" cy="130" r="16" fill="#0b0a0f"/><circle cx="200" cy="130" r="11" fill="${c}"/><path d="M194 126L204 121" stroke="#fff" stroke-width="3" opacity=".7"/>`,
     headset: (c) =>
       FACE +
       `<path d="M154 222V176Q166 124 204 124Q250 130 246 222L236 180Q200 186 178 166L163 222Z" fill="#2b272c"/>` +
