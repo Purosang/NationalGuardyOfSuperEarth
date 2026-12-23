@@ -7,15 +7,16 @@
     return +year * 400 + MONTHS.indexOf(month) * 32 + +day;
   };
 
-  NG.news = NG.battalions
-    .flatMap((b) => b.news.map(([title, date, text], i) => ({ b, title, date, text, i })))
+  // b: бригада, by: кто написал (сама бригада или часть внутри неё)
+  NG.news = [...NG.battalions, ...NG.units]
+    .flatMap((by) => by.news.map(([title, date, text], i) => ({ b: by.host ? NG.battalion(by.host) : by, by, title, date, text, i })))
     .sort((x, y) => stamp(y.date) - stamp(x.date));
   const link = (n) => `battalion.html?id=${n.b.id}#news`;
 
-  NG.newsCard = (n, i, withName) => `
-    <li data-reveal style="--i:${i}${withName ? `;--accent:${n.b.color}` : ''}">
-      <div class="news__pic">${NG.scene(n.b.scene, n.b.color, n.b.id + 'n' + n.i)}</div>
-      ${withName ? `<a class="news__from" href="${link(n)}">${NG.emblem(n.b.id)}${n.b.name}</a>` : ''}
+  NG.newsCard = (n, i, named, withName = named || n.by !== n.b) => `
+    <li data-reveal style="--i:${i}${withName ? `;--accent:${n.by.color}` : ''}">
+      <div class="news__pic">${NG.scene(n.by.scene, n.by.color, n.by.id + 'n' + n.i)}</div>
+      ${withName ? `<a class="news__from" href="${link(n)}">${NG.emblem(n.by.id)}${n.by.name}</a>` : ''}
       <time>${n.date}</time><h3>${n.title}</h3><p>${n.text}</p>
     </li>`;
 
@@ -23,7 +24,7 @@
   document.querySelectorAll('[data-newsline]').forEach((el) => {
     const items = NG.news
       .slice(0, 10)
-      .map((n) => `<li style="--accent:${n.b.color}"><a href="${link(n)}">${NG.emblem(n.b.id)}${n.title}</a></li>`)
+      .map((n) => `<li style="--accent:${n.by.color}"><a href="${link(n)}">${NG.emblem(n.by.id)}${n.title}</a></li>`)
       .join('');
     el.className = 'newsline';
     el.setAttribute('aria-label', 'Сводка новостей');
@@ -33,7 +34,7 @@
   // Карточки на главной: по одной самой свежей от трёх разных бригад
   document.querySelectorAll('[data-newscards]').forEach((el) => {
     const seen = new Set();
-    const fresh = NG.news.filter((n) => !seen.has(n.b.id) && seen.add(n.b.id)).slice(3, 6);
+    const fresh = NG.news.filter((n) => !seen.has(n.by.id) && seen.add(n.by.id)).slice(3, 6);
     el.innerHTML = fresh.map((n, i) => NG.newsCard(n, i, true)).join('');
   });
 
@@ -46,8 +47,8 @@
     const paint = () => {
       const n = queue[at];
       el.href = link(n);
-      el.style.setProperty('--accent', n.b.color);
-      el.innerHTML = `<span class="dispatch__pic">${NG.scene(n.b.scene, n.b.color, n.b.id + 'n' + n.i)}</span><span class="dispatch__text"><small><b>${n.b.name}</b> ${n.date}</small><strong>${n.title}</strong></span><i class="dispatch__bar"></i>`;
+      el.style.setProperty('--accent', n.by.color);
+      el.innerHTML = `<span class="dispatch__pic">${NG.scene(n.by.scene, n.by.color, n.by.id + 'n' + n.i)}</span><span class="dispatch__text"><small><b>${n.by.name}</b> ${n.date}</small><strong>${n.title}</strong></span><i class="dispatch__bar"></i>`;
     };
     el.style.setProperty('--period', PERIOD + 'ms');
     paint();

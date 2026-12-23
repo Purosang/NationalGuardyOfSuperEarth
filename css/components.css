@@ -115,7 +115,7 @@
   padding: clamp(36px, 4vw, 60px) 24px 0; text-align: center;
   color: var(--text); transition: background .35s, --emb-bg .35s, color .35s;
 }
-.bat-cell--lead { grid-column: 1 / -1; }
+.bat-cell--lead { grid-column: span 2; }
 .bat-cell--lead strong { font-size: clamp(1.125rem, 3vw, 2.25rem); }
 .bat-cell--lead .bat-cell__text { max-width: 44ch; }
 .bat-cell--lead .bat-cell__emb { width: 132px; }

@@ -64,13 +64,8 @@
     vzor: { gonfalon: ['tail', 'dark', 'none', 2], flag: ['arrow', 'deep', 'band', 1] },
     pochta: { gonfalon: ['blunt', 'full', 'none', 2], flag: ['pennant', 'dark', 'none', 2] },
     dovod: { gonfalon: ['torn', 'deep', 'none', 0], flag: ['cut', 'full', 'corner', 1] },
-    nyanya: { gonfalon: ['round', 'pale', 'none', 1], flag: ['taper', 'deep', 'stripes', 1] },
-    kopiya: { gonfalon: ['teeth', 'dark', 'lines', 1], flag: ['square', 'pale', 'corner', 2] },
     noch: { gonfalon: ['slant', 'deep', 'none', 2], flag: ['round', 'dark', 'half', 2] },
-    efir: { gonfalon: ['step', 'dark', 'sides', 2], flag: ['wave', 'deep', 'none', 1] },
-    most: { gonfalon: ['blunt', 'dark', 'chevrons', 1], flag: ['tongues', 'full', 'none', 2] },
     nebo: { gonfalon: ['point', 'white', 'none', 2], flag: ['wing', 'full', 'burst', 2] },
-    kasha: { gonfalon: ['teeth', 'full', 'none', 1], flag: ['cut', 'deep', 'half', 2] },
     merzlota: { gonfalon: ['torn', 'full', 'none', 0], flag: ['tall', 'deep', 'sides', 1] },
     abordazh: { gonfalon: ['slant', 'full', 'band', 1], flag: ['swallow', 'deep', 'corner', 1] },
   };

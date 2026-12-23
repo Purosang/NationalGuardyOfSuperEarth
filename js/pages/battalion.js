@@ -2,7 +2,8 @@
 (function () {
   const NG = window.NG;
   const main = document.getElementById('main');
-  const b = NG.battalion(NG.param('id'));
+  const asked = NG.unit(NG.param('id')); // адрес части внутри бригады открывает её бригаду
+  const b = NG.battalion(asked ? asked.host : NG.param('id'));
   if (!b) {
     NG.notFound(main, 'Такой бригады нет', 'battalions.html', 'Все бригады');
     return;
@@ -17,6 +18,7 @@
   const next = list[(at + 1) % list.length];
   const jobs = NG.vacancies.filter((v) => v.bats.includes(b.id));
   const c = b.commander;
+  const units = NG.units.filter((u) => u.host === b.id);
 
   const SECTIONS = [
     ['about', 'О бригаде'],
@@ -30,6 +32,25 @@
   ];
   const section = (id, body) =>
     `<section id="${id}" class="bat-sec"><div class="sec-head" data-reveal><h2>${SECTIONS.find((s) => s[0] === id)[1]}</h2></div>${body}</section>`;
+  const KIND = [[/медицин/i, 'heart'], [/связи|радио/i, 'radio'], [/снабжен|подвоз/i, 'pot'], [/ремонт/i, 'wrench'], [/сап[ёе]р|подрыв/i, 'bridge'], [/танк|самоход|вездеход/i, 'gear'], [/артиллер|орбитальный|гаубич|огневой/i, 'shell'], [/зенит|ракет|дрон/i, 'flak'], [/развед|снайпер|наблюд|оптич|прожектор|навед/i, 'eye'], [/капсул|десант/i, 'capsule'], [/челнок|космос/i, 'ship'], [/абордаж|досмотр/i, 'hook'], [/лыж|горн|ледокол|выживан/i, 'snow'], [/пещер|нор$|биолог|химич/i, 'bug'], [/охран/i, 'shield']];
+  const group = (title, items) => `
+    <h3 class="units__title" data-reveal>${title}</h3>
+    <ul class="units">${items.map((t, i) => `<li data-reveal style="--i:${i % 2}">${NG.icon((KIND.find(([re]) => re.test(t)) || [0, 'target'])[1])}<span>${t}</span></li>`).join('')}</ul>`;
+  // Часть со своим именем: герб, командир и сложенный боевой путь
+  const unitCard = (u) => `
+    <article class="unit hud panel" id="unit-${u.id}" style="--accent:${u.color}" data-reveal>
+      <header class="unit__head">${NG.emblem(u.id)}<div><small>${u.kind}</small><h3>${u.name}</h3><em>${u.motto}</em></div></header>
+      <div class="unit__body">
+        <div class="unit__pic">${NG.portrait(u.commander.look, u.color, u.id)}</div>
+        <div>
+          ${u.about.slice(0, 2).map((p) => `<p>${p}</p>`).join('')}
+          <p class="unit__boss"><small>Командир, ${u.commander.rank.toLowerCase()}</small><strong>${u.commander.name}</strong></p>
+          <p>${u.commander.bio[0]}</p>
+        </div>
+      </div>
+      <details><summary>Боевой путь</summary><ol>${u.history.map(([, date, place, title, , text]) => `<li><strong>${title}</strong><small>${date}. ${place}</small><p>${text}</p></li>`).join('')}</ol></details>
+      <details><summary>Награды и память</summary><ol>${u.honors.map(([t, text]) => `<li><strong>${t}</strong><p>${text}</p></li>`).join('')}</ol></details>
+    </article>`;
   const symbol = (art, label, i, style) =>
     `<li data-reveal style="--i:${i}"><div class="symbol hud panel" style="${style || ''}">${art}</div>${label}</li>`;
 
@@ -97,7 +118,10 @@
           }</div>
         </div>`)}
 
-        ${section('structure', `<ul class="units">${b.structure.map((u, i) => `<li data-reveal style="--i:${i % 2}">${NG.emblem(b.id)}<span>${u}</span></li>`).join('')}</ul>`)}
+        ${section('structure', `
+          ${group('Боевые подразделения', b.structure.combat)}
+          ${group('Обеспечение', b.structure.support)}
+          ${units.map(unitCard).join('')}`)}
 
         ${section('vacancies', `<ul class="vac-grid vac-grid--two">${jobs.map(NG.vacancyCard).join('')}</ul>`)}
 
@@ -133,5 +157,6 @@
   }
   addEventListener('scroll', mark, { passive: true });
   mark();
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+  if (asked) document.getElementById('unit-' + asked.id).scrollIntoView();
+  else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
 })();

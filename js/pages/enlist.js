@@ -97,22 +97,23 @@
       for (const [id, v] of Object.entries(STEPS[i].a[n].score)) sum[id] = (sum[id] || 0) + v;
     });
     const best = Math.max(...Object.values(sum));
-    return NG.battalions.find((b) => sum[b.id] === best);
+    return [...NG.battalions, ...NG.units].find((x) => sum[x.id] === best);
   }
 
   function showResult() {
-    const b = pick();
-    const job = NG.vacancies.find((v) => v.bats[0] === b.id) || NG.vacancies.find((v) => v.bats.includes(b.id));
+    const won = pick(); // бригада или часть внутри неё
+    const b = won.host ? NG.battalion(won.host) : won;
+    const job = NG.vacancies.find((v) => v.unit === won.id) || NG.vacancies.find((v) => v.bats[0] === b.id) || NG.vacancies.find((v) => v.bats.includes(b.id));
     resultEl.style.setProperty('--accent', b.color);
     resultEl.innerHTML = `
-      <div class="result__emb emb3d" style="color:${b.color};--side:color-mix(in srgb, ${b.color} 55%, #000)">${NG.emblem3d(b.id)}</div>
+      <div class="result__emb emb3d" style="color:${won.color};--side:color-mix(in srgb, ${won.color} 55%, #000)">${NG.emblem3d(won.id)}</div>
       <div class="result__text">
         <p>Комиссия посовещалась и решила, что вы сами выбрали</p>
         <h2 tabindex="-1">${b.name}</h2>
-        <p class="result__short">${b.short}. Подходящая должность: <a href="vacancy.html?id=${job.id}">${job.title}</a>.</p>
+        <p class="result__short">${won.host ? `${won.kind} «${won.name}»` : b.short}. Подходящая должность: <a href="vacancy.html?id=${job.id}">${job.title}</a>.</p>
         <div class="result__actions">
           <button class="btn" type="button" data-discord>${NG.icon('chat')}Явиться в Discord</button>
-          <a class="btn btn--ghost" href="battalion.html?id=${b.id}">О бригаде</a>
+          <a class="btn btn--ghost" href="battalion.html?id=${won.id}">О бригаде</a>
         </div>
         <button class="result__again" type="button" data-again>Пройти заново</button>
       </div>`;

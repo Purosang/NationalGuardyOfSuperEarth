@@ -37,7 +37,7 @@ def script(name):
         s = swap(s, "march ? 'Собственная мелодия сайта' : 'Ross Tregenza, саундтрек Helldivers 2'", "'Собственная мелодия сайта'")
     if name == 'pages/battalion':
         s = swap(s, '<a href="#${id}">', '<a data-local href="#${id}">')
-        s = swap(s, "  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();\n", '')
+        s = swap(s, "  else if (location.hash) document.querySelector(location.hash)?.scrollIntoView();\n", '')
     return links(s)
 
 
@@ -153,7 +153,7 @@ out = f'''<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titles["home"]}</title>
-<meta name="claude:search" content="Фан-сайт по вселенной Helldivers: вымышленная Национальная гвардия Супер Земли. Шестнадцать бригад с гербами и историей, вакансии с фильтром и шуточная анкета, которая подбирает бригаду. Тёмный военный стиль, рисованная графика, трёхмерный герб следит за курсором.">
+<meta name="claude:search" content="Фан-сайт по вселенной Helldivers: вымышленная Национальная гвардия Супер Земли. Одиннадцать бригад с гербами и историей, вакансии с фильтром и шуточная анкета, которая подбирает бригаду. Тёмный военный стиль, рисованная графика, трёхмерный герб следит за курсором.">
 <meta name="theme-color" content="#000000">
 {fonts}
 {styles}</head>

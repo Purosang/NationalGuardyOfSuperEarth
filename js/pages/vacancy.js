@@ -34,7 +34,9 @@
         <div class="vac-body__pair">
           ${block('Открыта в бригадах', v.bats.map((id) => {
             const b = NG.battalion(id);
-            return `<li><a href="battalion.html?id=${id}"><span style="color:${b.color}">${NG.emblem(id)}</span>${b.name}</a></li>`;
+            const u = NG.unit(v.unit);
+            const mine = u && u.host === id ? `</li><li><a href="battalion.html?id=${u.id}"><span style="color:${u.color}">${NG.emblem(u.id)}</span>${u.kind} «${u.name}»</a>` : '';
+            return `<li><a href="battalion.html?id=${id}"><span style="color:${b.color}">${NG.emblem(id)}</span>${b.name}</a>${mine}</li>`;
           }).join(''))}
           <div class="vac-body__stack">
             ${block('Доступно для граждан', iconRows(v.citizens, NG.citizens))}
