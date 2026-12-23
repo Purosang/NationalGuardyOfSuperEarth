@@ -3,7 +3,7 @@
   const NG = window.NG;
 
   NG.battalionCell = (b, i) => `
-    <li class="bat-cell${b.brigade ? ' bat-cell--lead' : ''}" style="--accent:${b.color};--i:${b.brigade ? 0 : (i + 2) % 3}" data-reveal="fade">
+    <li class="bat-cell${b.lead ? ' bat-cell--lead' : ''}" style="--accent:${b.color};--i:${b.lead ? 0 : (i + 2) % 3}" data-reveal="fade">
       <a href="battalion.html?id=${b.id}">
         <span class="bat-cell__emb">${NG.emblem(b.id)}</span>
         <strong>${b.name}</strong>

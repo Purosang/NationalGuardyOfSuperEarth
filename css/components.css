@@ -101,7 +101,7 @@
   .sec-head::after { flex: none; }
 }
 
-/* Сетка батальонов. Переменная зарегистрирована, чтобы фон герба менялся плавно. */
+/* Сетка бригад. Переменная зарегистрирована, чтобы фон герба менялся плавно. */
 @property --emb-bg { syntax: "<color>"; inherits: true; initial-value: #08090a; }
 .bat-grid { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
 .bat-cell { position: relative; background: #000; }

@@ -1,4 +1,4 @@
-/* Шапка батальона */
+/* Шапка бригады */
 .bat-hero { position: relative; isolation: isolate; overflow: hidden; padding-bottom: clamp(56px, 7vw, 96px); }
 .bat-hero__bg { position: absolute; inset: -60px 0; z-index: -3; }
 .bat-hero__bg .scene { width: 100%; height: 100%; max-width: none; }
@@ -97,7 +97,7 @@
 .units li::after { content: ""; position: absolute; left: 17px; top: 50%; width: 7px; height: 7px; translate: 0 -50%; rotate: 45deg; background: var(--accent); }
 .units .emb { width: 32px; flex: none; color: var(--accent); }
 
-/* Соседние батальоны */
+/* Соседние бригады */
 .bat-next { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: var(--section); margin-bottom: calc(-1 * var(--section)); background: var(--line); border-top: 1px solid var(--line); }
 .bat-next a { --emb-bg: #000; display: flex; align-items: center; gap: 24px; padding: 34px var(--gap); background: #000; font: 800 clamp(.9375rem, 2vw, 1.5rem)/1.2 var(--display); text-transform: uppercase; transition: background .35s, --emb-bg .35s, color .35s; }
 .bat-next a:last-child { justify-content: flex-end; text-align: right; }

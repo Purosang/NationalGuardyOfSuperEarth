@@ -16,7 +16,7 @@
     document.querySelectorAll('.menu__list [aria-current]').forEach((a) => a.removeAttribute('aria-current'));
   }
   const crumbs = unit
-    ? `<li><a href="battalions.html">Батальоны</a></li><li><a href="battalion.html?id=${id}">${unit.name}</a></li><li aria-current="page">Командир</li>`
+    ? `<li><a href="battalions.html">Бригады</a></li><li><a href="battalion.html?id=${id}">${unit.name}</a></li><li aria-current="page">Командир</li>`
     : '<li aria-current="page">Командующий</li>';
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));

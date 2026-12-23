@@ -1,10 +1,10 @@
-// Страница батальона: собирается из данных по ?id=...
+// Страница бригады: собирается из данных по ?id=...
 (function () {
   const NG = window.NG;
   const main = document.getElementById('main');
   const b = NG.battalion(NG.param('id'));
   if (!b) {
-    NG.notFound(main, 'Такого батальона нет', 'battalions.html', 'Все батальоны');
+    NG.notFound(main, 'Такой бригады нет', 'battalions.html', 'Все бригады');
     return;
   }
 
@@ -19,7 +19,7 @@
   const c = b.commander;
 
   const SECTIONS = [
-    ['about', b.brigade ? 'О бригаде' : 'О батальоне'],
+    ['about', 'О бригаде'],
     ['symbols', 'Символика'],
     ['history', 'Боевой путь'],
     ['honors', 'Награды и память'],
@@ -33,7 +33,7 @@
   const symbol = (art, label, i, style) =>
     `<li data-reveal style="--i:${i}"><div class="symbol hud panel" style="${style || ''}">${art}</div>${label}</li>`;
 
-  // Одна эпоха боевого пути. Если батальон тогда ещё не существовал, эпоха пропускается
+  // Одна эпоха боевого пути. Если части тогда ещё не было, эпоха пропускается
   const TONE = { Поражение: 'lost', Потери: 'lost', Отход: 'lost', Победа: 'won', Удержали: 'won' };
   const era = (key) => {
     const rows = b.history.filter((h) => h[0] === key);
@@ -56,7 +56,7 @@
       <div class="bat-hero__bg" data-parallax="y" data-speed="-90">${NG.scene(b.scene, b.color, b.id)}</div>
       <div class="bat-hero__ghost" aria-hidden="true">${NG.emblem(b.id)}</div>
       <div class="wrap">
-        <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li><li><a href="battalions.html">Батальоны</a></li><li aria-current="page">${b.name}</li></ol></nav>
+        <nav class="crumbs" aria-label="Путь по сайту"><ol><li><a href="index.html">Главная</a></li><li><a href="battalions.html">Бригады</a></li><li aria-current="page">${b.name}</li></ol></nav>
         <div class="bat-hero__in">
           <div class="bat-hero__main">
             <div class="bat-hero__emb">${NG.emblem(b.id)}</div>
@@ -66,7 +66,7 @@
           <dl class="bat-card hud panel">
             <div class="bat-card__row"><dt>Номер части</dt><dd class="bat-card__num">${b.num}</dd></div>
             <div><dt>Командир</dt><dd class="bat-card__name">${c.name}</dd></div>
-            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree">${b.brigade ? `<li style="color:var(--title)">${NG.icon('star')}<span>Президент Супер Земли</span></li>` : `<li style="color:var(--tint)">${NG.emblem('guard')}<span>Национальная гвардия</span></li>`}<li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
+            <div><dt>Подчинение</dt><dd><ol class="bat-card__tree">${b.lead ? `<li style="color:var(--title)">${NG.icon('star')}<span>Президент Супер Земли</span></li>` : `<li style="color:var(--tint)">${NG.emblem('guard')}<span>Национальная гвардия</span></li>`}<li>${NG.emblem(b.id)}<span>${b.name}</span></li></ol></dd></div>
             <div><dt>Девиз</dt><dd>${b.motto}</dd></div>
           </dl>
         </div>
@@ -86,7 +86,7 @@
         </ul>`)}
 
         ${section('history', `${[1, 0, 2].map(era).join('')}
-          <p class="history__note">Войны, планеты и исход сражений взяты из вселенной Helldivers. Батальоны, люди и их участие вымышлены.</p>`)}
+          <p class="history__note">Войны, планеты и исход сражений взяты из вселенной Helldivers. Бригады, люди и их участие вымышлены.${b.lead ? '' : ' До осени 2185 года бригада была батальоном: после битвы за Супер Землю гвардию расширили.'}</p>`)}
 
         ${section('honors', `<ul class="honors">${b.honors.map(([t, text], i) => `<li class="hud panel" data-reveal style="--i:${i}">${NG.icon('star')}<h3>${t}</h3><p>${text}</p></li>`).join('')}</ul>`)}
 
@@ -110,9 +110,9 @@
       </nav>
     </div>
 
-    <nav class="bat-next" aria-label="Другие батальоны">
-      <a href="battalion.html?id=${prev.id}" style="--accent:${prev.color}"><span class="bat-next__emb">${NG.emblem(prev.id)}</span><span><small>Предыдущий</small>${prev.name}</span></a>
-      <a href="battalion.html?id=${next.id}" style="--accent:${next.color}"><span><small>Следующий</small>${next.name}</span><span class="bat-next__emb">${NG.emblem(next.id)}</span></a>
+    <nav class="bat-next" aria-label="Другие бригады">
+      <a href="battalion.html?id=${prev.id}" style="--accent:${prev.color}"><span class="bat-next__emb">${NG.emblem(prev.id)}</span><span><small>Предыдущая</small>${prev.name}</span></a>
+      <a href="battalion.html?id=${next.id}" style="--accent:${next.color}"><span><small>Следующая</small>${next.name}</span><span class="bat-next__emb">${NG.emblem(next.id)}</span></a>
     </nav>`;
 
   // Активный пункт меню «Разделы»

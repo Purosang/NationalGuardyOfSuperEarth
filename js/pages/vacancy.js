@@ -32,7 +32,7 @@
       <div class="vac-body__main">
         <section class="box box--text hud panel" data-reveal><h2>Описание</h2>${v.about.map((p) => `<p>${p}</p>`).join('')}</section>
         <div class="vac-body__pair">
-          ${block('Открыта в батальонах', v.bats.map((id) => {
+          ${block('Открыта в бригадах', v.bats.map((id) => {
             const b = NG.battalion(id);
             return `<li><a href="battalion.html?id=${id}"><span style="color:${b.color}">${NG.emblem(id)}</span>${b.name}</a></li>`;
           }).join(''))}

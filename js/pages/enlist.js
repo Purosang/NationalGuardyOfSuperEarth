@@ -2,7 +2,7 @@
 (function () {
   const NG = window.NG;
 
-  // score: сколько очков ответ даёт каждому батальону
+  // score: сколько очков ответ даёт каждой бригаде
   const STEPS = [
     {
       q: 'Чем хотите заниматься?',
@@ -112,7 +112,7 @@
         <p class="result__short">${b.short}. Подходящая должность: <a href="vacancy.html?id=${job.id}">${job.title}</a>.</p>
         <div class="result__actions">
           <button class="btn" type="button" data-discord>${NG.icon('chat')}Явиться в Discord</button>
-          <a class="btn btn--ghost" href="battalion.html?id=${b.id}">${b.brigade ? 'О бригаде' : 'О батальоне'}</a>
+          <a class="btn btn--ghost" href="battalion.html?id=${b.id}">О бригаде</a>
         </div>
         <button class="result__again" type="button" data-again>Пройти заново</button>
       </div>`;

@@ -1,4 +1,4 @@
-// Новости батальонов: плашки-сводки, бегущая строка и блок карточек
+// Новости бригад: плашки-сводки, бегущая строка и блок карточек
 (function () {
   const NG = window.NG;
   const MONTHS = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'];
@@ -30,7 +30,7 @@
     el.innerHTML = `<strong>Сводка</strong><div class="newsline__view"><div class="newsline__run"><ul>${items}</ul><ul aria-hidden="true" inert>${items}</ul></div></div>`;
   });
 
-  // Карточки на главной: по одной самой свежей от трёх разных батальонов
+  // Карточки на главной: по одной самой свежей от трёх разных бригад
   document.querySelectorAll('[data-newscards]').forEach((el) => {
     const seen = new Set();
     const fresh = NG.news.filter((n) => !seen.has(n.b.id) && seen.add(n.b.id)).slice(3, 6);

@@ -6,7 +6,7 @@
   const LINKS = [
     ['index.html', 'Главная', 'home'],
     ['general.html', 'Командующий', 'general'],
-    ['battalions.html', 'Батальоны', 'battalions'],
+    ['battalions.html', 'Бригады', 'battalions'],
     ['vacancies.html', 'Вакансии', 'vacancies'],
     ['enlist.html', 'Вступить', 'enlist'],
   ];
@@ -77,7 +77,7 @@
         </div>
         <div class="footer__end">
           <p class="footer__fan">Фан-проект, не связан с Arrowhead Game Studios и Sony</p>
-          <p>© 2026 Все батальоны, имена и тексты вымышлены</p>
+          <p>© 2026 Все бригады, имена и тексты вымышлены</p>
           <button class="footer__policy" type="button" data-policy>Политика данных</button>
         </div>
       </div>`;
